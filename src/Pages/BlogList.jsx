@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { Container, Typography, Grid, TextField, InputAdornment, makeStyles } from '@material-ui/core'
 import SearchIcon from '@material-ui/icons/Search'
-import { fetchPosts } from '../store/actions/postActions'
+import { getPosts } from '../services/api'
 import PostCard from '../components/shared-components/PostCard'
 import NavBar from '../components/shared-components/NavBar'
 
@@ -86,13 +85,14 @@ const useStyles = makeStyles((theme) => ({
 
 const BlogList = () => {
 	const classes = useStyles()
-	const dispatch = useDispatch()
-	const { posts } = useSelector((state) => state.posts)
+	const [posts, setPosts] = useState([])
 	const [search, setSearch] = useState('')
 
 	useEffect(() => {
-		dispatch(fetchPosts())
-	}, [dispatch])
+		getPosts()
+			.then((data) => setPosts(data))
+			.catch(() => setPosts([]))
+	}, [])
 
 	const allPosts = posts.length > 0 ? posts : MOCK_POSTS
 	const filtered = allPosts.filter((p) => p.title.toLowerCase().includes(search.toLowerCase()) || (p.tags || []).some((t) => t.toLowerCase().includes(search.toLowerCase())))
