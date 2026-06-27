@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import React, { useEffect, useState } from 'react'
 import { Container, Typography, Grid, CircularProgress, Button, makeStyles } from '@material-ui/core'
 import { Link } from 'react-router-dom'
-import { fetchPosts } from '../store/actions/postActions'
+import { getPosts } from '../services/api'
 import PostCard from './shared-components/PostCard'
 
 const MOCK_POSTS = [
@@ -94,12 +93,15 @@ const useStyles = makeStyles((theme) => ({
 
 const HomeBody = () => {
 	const classes = useStyles()
-	const dispatch = useDispatch()
-	const { posts, loading } = useSelector((state) => state.posts)
+	const [posts, setPosts] = useState([])
+	const [loading, setLoading] = useState(true)
 
 	useEffect(() => {
-		dispatch(fetchPosts())
-	}, [dispatch])
+		getPosts()
+			.then((data) => setPosts(data))
+			.catch(() => setPosts([]))
+			.finally(() => setLoading(false))
+	}, [])
 
 	const displayPosts = posts.length > 0 ? posts.slice(0, 6) : MOCK_POSTS
 

@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
 import { Container, Typography, Chip, Button, CircularProgress, makeStyles, Box } from '@material-ui/core'
 import ArrowBackIcon from '@material-ui/icons/ArrowBack'
-import { fetchPostById } from '../store/actions/postActions'
+import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
+import { BLOCKS, INLINES } from '@contentful/rich-text-types'
+import { getPostById } from '../services/api'
 import NavBar from '../components/shared-components/NavBar'
 
 const MOCK_POSTS = {
@@ -33,6 +34,37 @@ const MOCK_POSTS = {
 		date: 'May 28, 2026',
 		tags: ['Pastry', 'French'],
 		author: "Baker's Blog",
+	},
+}
+
+const richTextOptions = {
+	renderNode: {
+		[BLOCKS.PARAGRAPH]: (node, children) => (
+			<Typography paragraph style={{ lineHeight: 1.9, fontSize: '1.1rem' }}>
+				{children}
+			</Typography>
+		),
+		[BLOCKS.HEADING_2]: (node, children) => (
+			<Typography variant='h5' style={{ fontFamily: 'Lato, sans-serif', fontWeight: 900, margin: '24px 0 8px' }}>
+				{children}
+			</Typography>
+		),
+		[BLOCKS.HEADING_3]: (node, children) => (
+			<Typography variant='h6' style={{ fontFamily: 'Lato, sans-serif', fontWeight: 700, margin: '20px 0 6px' }}>
+				{children}
+			</Typography>
+		),
+		[BLOCKS.UL_LIST]: (node, children) => <ul style={{ lineHeight: 2, fontSize: '1.1rem', paddingLeft: 24 }}>{children}</ul>,
+		[BLOCKS.OL_LIST]: (node, children) => <ol style={{ lineHeight: 2, fontSize: '1.1rem', paddingLeft: 24 }}>{children}</ol>,
+		[BLOCKS.EMBEDDED_ASSET]: (node) => {
+			const { file, title } = node.data.target.fields
+			return <img src={'https:' + file.url} alt={title} style={{ width: '100%', borderRadius: 8, margin: '16px 0' }} />
+		},
+		[INLINES.HYPERLINK]: (node, children) => (
+			<a href={node.data.uri} target='_blank' rel='noopener noreferrer' style={{ color: '#00897b' }}>
+				{children}
+			</a>
+		),
 	},
 }
 
@@ -80,14 +112,17 @@ const useStyles = makeStyles((theme) => ({
 const PostDetail = () => {
 	const { id } = useParams()
 	const classes = useStyles()
-	const dispatch = useDispatch()
-	const { currentPost, loading } = useSelector((state) => state.posts)
+	const [post, setPost] = useState(null)
+	const [loading, setLoading] = useState(true)
 
 	useEffect(() => {
-		dispatch(fetchPostById(id))
-	}, [dispatch, id])
+		getPostById(id)
+			.then((data) => setPost(data))
+			.catch(() => setPost(null))
+			.finally(() => setLoading(false))
+	}, [id])
 
-	const post = currentPost?.id === id ? currentPost : MOCK_POSTS[id]
+	const displayPost = post || MOCK_POSTS[id]
 
 	return (
 		<>
@@ -97,31 +132,31 @@ const PostDetail = () => {
 					Back to Recipes
 				</Button>
 
-				{loading && !post && (
+				{loading && !displayPost && (
 					<div className={classes.loader}>
 						<CircularProgress style={{ color: '#B0FBE8' }} />
 					</div>
 				)}
 
-				{post && (
+				{displayPost && (
 					<>
-						{post.image && <img src={post.image} alt={post.title} className={classes.heroImage} />}
+						{displayPost.image && <img src={displayPost.image} alt={displayPost.title} className={classes.heroImage} />}
 						<Box>
-							{(post.tags || []).map((tag) => (
+							{(displayPost.tags || []).map((tag) => (
 								<Chip key={tag} label={tag} size='small' className={classes.tag} />
 							))}
 						</Box>
 						<Typography variant='h3' className={classes.title}>
-							{post.title}
+							{displayPost.title}
 						</Typography>
 						<Typography className={classes.meta}>
-							{post.date}&nbsp;·&nbsp;{post.author}
+							{displayPost.date}&nbsp;·&nbsp;{displayPost.author}
 						</Typography>
-						<Typography className={classes.body}>{post.content}</Typography>
+						{displayPost.body ? documentToReactComponents(displayPost.body, richTextOptions) : <Typography className={classes.body}>{displayPost.content}</Typography>}
 					</>
 				)}
 
-				{!loading && !post && <Typography color='textSecondary'>Recipe not found.</Typography>}
+				{!loading && !displayPost && <Typography color='textSecondary'>Recipe not found.</Typography>}
 			</Container>
 		</>
 	)
