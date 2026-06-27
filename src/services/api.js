@@ -1,8 +1,8 @@
 import { createClient } from 'contentful'
 
 const client = createClient({
-	space: process.env.CONTENTFUL_SPACE_ID || '',
-	accessToken: process.env.CONTENTFUL_ACCESS_TOKEN || '',
+	space: process.env.REACT_APP_CONTENTFUL_SPACE_ID || '',
+	accessToken: process.env.REACT_APP_CONTENTFUL_ACCESS_TOKEN || '',
 })
 
 /**
@@ -11,7 +11,7 @@ const client = createClient({
  * Fields: title, slug, excerpt, heroImage, publishedDate, tags, body (Rich Text)
  */
 export const getPosts = async () => {
-	if (!process.env.CONTENTFUL_SPACE_ID) return []
+	if (!process.env.REACT_APP_CONTENTFUL_SPACE_ID) return []
 	const res = await client.getEntries({
 		content_type: 'blogPost',
 		order: '-fields.publishedDate',
@@ -35,7 +35,7 @@ export const getPosts = async () => {
  * Fetch a single post by its Contentful entry ID.
  */
 export const getPostById = async (id) => {
-	if (!process.env.CONTENTFUL_SPACE_ID) return null
+	if (!process.env.REACT_APP_CONTENTFUL_SPACE_ID) return null
 	const item = await client.getEntry(id)
 	return {
 		id: item.sys.id,
