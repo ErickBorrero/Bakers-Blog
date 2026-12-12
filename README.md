@@ -61,6 +61,18 @@ This adds the new fields: web address (slug), times in minutes, notes, extra pho
 
 The site works both before and after the migration, so the order isn't fragile.
 
+## Adding a recipe from your computer (optional)
+
+Normally recipes go in through Contentful. You can also add one from a file, which is handy for typing up a recipe card:
+
+1. Copy a file in `contentful/recipes/` and fill it in. Ingredient lines ending in a colon become group headings; each instruction is one step.
+2. Put a management token in `.env` as `CONTENTFUL_MANAGEMENT_TOKEN` (Settings → CMA tokens). Check it with `npm run check-token`.
+3. Run `npm run add-recipe -- contentful/recipes/your-recipe.json --image photo.jpg`. Add `--dry-run` to see what it would send first.
+4. It's saved as a draft. Check it in Contentful (the script prints the link) and press Publish. Or add `--publish` to publish straight away.
+5. Delete the token when you're done.
+
+Running it twice won't make a duplicate: it stops if a recipe with that web address already exists.
+
 ## Putting it online (Netlify, free)
 
 1. Go to [app.netlify.com](https://app.netlify.com), choose **Add new site → Import from Git**, and pick this GitHub repo. The build settings come from `netlify.toml`.

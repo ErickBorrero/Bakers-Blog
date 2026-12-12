@@ -14,7 +14,8 @@
     "check": "astro check",
     "test": "node --experimental-strip-types --test tests/recipe-utils.test.ts",
     "migrate": "node scripts/migrate.mjs",
-    "check-token": "node scripts/check-token.mjs"
+    "check-token": "node scripts/check-token.mjs",
+    "add-recipe": "node scripts/add-recipe.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
