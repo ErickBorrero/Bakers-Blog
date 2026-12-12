@@ -76,7 +76,7 @@ const published = new Date(recipe.publishedAt).toLocaleDateString('en-US', { mon
 
     {site.features.ratings && (
       <div class="wrap no-print">
-        <StarRating client:visible recipe={recipe.slug} />
+        <StarRating client:idle recipe={recipe.slug} />
       </div>
     )}
 
