@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --experimental-strip-types --test tests/recipe-utils.test.ts",
-    "migrate": "node scripts/migrate.mjs"
+    "migrate": "node scripts/migrate.mjs",
+    "check-token": "node scripts/check-token.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
