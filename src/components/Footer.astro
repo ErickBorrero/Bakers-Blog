@@ -1,0 +1,23 @@
+---
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p class="verse">
+      <span class="verse__text">“{site.verse.text}”</span>
+      <span class="verse__ref">{site.verse.reference}</span>
+    </p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="/recipes/">Recipes</a></li>
+        <li><a href="/journal/">Journal</a></li>
+        <li><a href="/about/">About</a></li>
+        {site.pinterestUsername && (
+          <li><a href={`https://www.pinterest.com/${site.pinterestUsername}/`} rel="me noopener" target="_blank">Follow on Pinterest</a></li>
+        )}
+      </ul>
+    </nav>
+    <p class="copyright">© {year} {site.name}</p>
+  </div>
+</footer>

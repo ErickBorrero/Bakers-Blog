@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { getJournal } from '../../lib/contentful';
+import { site } from '../../site.config';
+
+const entries = await getJournal();
+---
+<BaseLayout title="Kitchen journal" description={`Little notes from ${site.author}'s kitchen: what she baked today and how it went.`}>
+  <div class="wrap page-head">
+    <h1>Kitchen journal</h1>
+    <p class="lede">What came out of the oven today, and how it went.</p>
+  </div>
+  <div class="wrap">
+    {entries.length ? (
+      <div class="journal-list journal-list--page">
+        {entries.map((e) => <JournalCard entry={e} />)}
+      </div>
+    ) : (
+      <div class="empty"><p>The first journal entry is coming soon.</p></div>
+    )}
+  </div>
+</BaseLayout>

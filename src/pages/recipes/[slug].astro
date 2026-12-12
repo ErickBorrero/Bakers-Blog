@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Ingredients from '../../components/react/Ingredients';
+import StarRating from '../../components/react/StarRating';
+import PinButton from '../../components/PinButton.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { site } from '../../site.config';
+import { getRecipes, getJournal, type Recipe } from '../../lib/contentful';
+import { imgUrl, srcSet, pinImage, shareImage } from '../../lib/images';
+import { richTextToHtml, hasText } from '../../lib/richtext';
+import { formatMinutes } from '../../lib/recipe-utils';
+import { recipeJsonLd, absUrl } from '../../lib/seo';
+
+// One page per recipe, generated automatically from Contentful.
+export async function getStaticPaths() {
+  const recipes = await getRecipes();
+  return recipes.map((recipe) => ({ params: { slug: recipe.slug }, props: { recipe } }));
+}
+
+const { recipe } = Astro.props as { recipe: Recipe };
+const pageUrl = absUrl(`/recipes/${recipe.slug}/`);
+const instructionsHtml = richTextToHtml(recipe.instructions);
+const journal = (await getJournal()).filter((e) => e.recipes.some((r) => r.id === recipe.id));
+
+const times = [
+  { label: 'Prep', value: recipe.prepMinutes },
+  { label: 'Rise', value: recipe.riseMinutes },
+  { label: 'Bake', value: recipe.cookMinutes },
+  { label: 'Total', value: recipe.totalMinutes },
+].filter((t) => t.value);
+
+const notes = recipe.notes.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const published = new Date(recipe.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<BaseLayout
+  title={recipe.title}
+  description={recipe.description || `${recipe.title}, a recipe from ${site.name}.`}
+  image={recipe.image ? shareImage(recipe.image) : undefined}
+  imageAlt={recipe.image?.alt}
+  type="article"
+  jsonLd={recipeJsonLd(recipe)}
+>
+  <article class="recipe">
+    <header class="wrap recipe__head">
+      <p class="crumbs"><a href="/recipes/">Recipes</a></p>
+      <h1 class="recipe__title">{recipe.title}</h1>
+      {recipe.description && <p class="lede">{recipe.description}</p>}
+      <p class="recipe__byline">By {recipe.author?.name || site.author}, shared {published}</p>
+
+      <div class="recipe__actions no-print">
+        <a class="btn btn--primary" href="#recipe-card">Jump to recipe</a>
+        <PinButton
+          pageUrl={pageUrl}
+          media={recipe.image ? pinImage(recipe.image) : ''}
+          description={`${recipe.title}${recipe.description ? `: ${recipe.description}` : ''}`}
+        />
+        <button class="btn" type="button" data-print>Print</button>
+      </div>
+    </header>
+
+    {recipe.image && (
+      <figure class="wrap recipe__photo">
+        <img
+          src={imgUrl(recipe.image, { w: 1200, h: 800, fit: 'fill' })}
+          srcset={srcSet(recipe.image, [600, 900, 1200, 1600], 2 / 3)}
+          sizes="(min-width: 64rem) 60rem, 100vw"
+          alt={recipe.image.alt || recipe.title}
+          width="1200"
+          height="800"
+          fetchpriority="high"
+          data-pin-media={pinImage(recipe.image)}
+          data-pin-description={recipe.title}
+        />
+      </figure>
+    )}
+
+    {site.features.ratings && (
+      <div class="wrap no-print">
+        <StarRating client:visible recipe={recipe.slug} />
+      </div>
+    )}
+
+    <section id="recipe-card" class="wrap recipe-card-full" aria-label="Recipe">
+      <div class="index-card">
+        <div class="index-card__head">
+          <h2 class="index-card__title">{recipe.title}</h2>
+          {(times.length > 0 || recipe.servings || recipe.calories) && (
+            <dl class="facts">
+              {times.map((t) => (
+                <div class="fact"><dt>{t.label}</dt><dd>{formatMinutes(t.value)}</dd></div>
+              ))}
+              {recipe.servings && <div class="fact"><dt>Serves</dt><dd>{recipe.servings}</dd></div>}
+              {recipe.calories && <div class="fact"><dt>Calories</dt><dd>{recipe.calories}</dd></div>}
+            </dl>
+          )}
+        </div>
+
+        <div class="index-card__body">
+          <section class="index-card__ingredients" aria-labelledby="ing-h">
+            <h3 id="ing-h">Ingredients</h3>
+            <Ingredients client:visible ingredients={recipe.ingredients} servings={recipe.servings} recipeSlug={recipe.slug} />
+          </section>
+
+          <section class="index-card__method" aria-labelledby="method-h">
+            <h3 id="method-h">Method</h3>
+            {hasText(recipe.instructions)
+              ? <div class="prose method" set:html={instructionsHtml} />
+              : <p class="muted">Instructions coming soon.</p>}
+          </section>
+        </div>
+      </div>
+    </section>
+
+    {notes.length > 0 && (
+      <section class="wrap recipe__notes" aria-labelledby="notes-h">
+        <h2 id="notes-h">Notes from my kitchen</h2>
+        <div class="prose">{notes.map((p) => <p>{p}</p>)}</div>
+      </section>
+    )}
+
+    {recipe.gallery.length > 0 && (
+      <section class="wrap gallery" aria-label="More photos">
+        {recipe.gallery.map((img) => (
+          <img
+            src={imgUrl(img, { w: 800 })}
+            srcset={srcSet(img, [400, 800, 1200])}
+            sizes="(min-width: 48rem) 30vw, 90vw"
+            alt={img.alt || recipe.title}
+            loading="lazy"
+            decoding="async"
+            width={img.width}
+            height={img.height}
+          />
+        ))}
+      </section>
+    )}
+
+    {recipe.tags.length > 0 && (
+      <nav class="wrap tags no-print" aria-label="Recipe tags">
+        {recipe.tags.map((t) => <a class="chip" href={`/recipes/?tag=${encodeURIComponent(t)}`}>{t}</a>)}
+      </nav>
+    )}
+
+    {journal.length > 0 && (
+      <section class="wrap section no-print" aria-labelledby="journal-h">
+        <h2 id="journal-h">In the journal</h2>
+        <div class="journal-list">{journal.map((e) => <JournalCard entry={e} />)}</div>
+      </section>
+    )}
+  </article>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-print]').forEach((b) =>
+      b.addEventListener('click', () => window.print()),
+    );
+  </script>
+</BaseLayout>

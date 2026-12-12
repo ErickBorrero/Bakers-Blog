@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAuthor } from '../lib/contentful';
+import { site } from '../site.config';
+import { imgUrl } from '../lib/images';
+import { richTextToHtml, hasText } from '../lib/richtext';
+
+const author = await getAuthor();
+const name = author?.name || site.author;
+---
+<BaseLayout title={`About ${name}`} description={`Meet ${name}, the baker behind ${site.name}.`}>
+  <div class="wrap wrap--narrow about">
+    {author?.avatar && (
+      <img
+        class="about__photo"
+        src={imgUrl(author.avatar, { w: 480, h: 480, fit: 'thumb' })}
+        alt={`${name}`}
+        width="240"
+        height="240"
+      />
+    )}
+    <h1>Hi, I’m {name}</h1>
+    {author && hasText(author.bio)
+      ? <div class="prose" set:html={richTextToHtml(author.bio)} />
+      : <p class="lede">Welcome to my kitchen. This is where I keep the recipes I love and share what I’ve been baking.</p>}
+    <p class="verse verse--large">
+      <span class="verse__text">“{site.verse.text}”</span>
+      <span class="verse__ref">{site.verse.reference}</span>
+    </p>
+  </div>
+</BaseLayout>

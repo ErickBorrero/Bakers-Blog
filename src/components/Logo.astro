@@ -1,0 +1,21 @@
+---
+/** A sprig of wheat. Decorative, so hidden from screen readers. */
+interface Props { size?: number; class?: string }
+const { size = 36, class: cls } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 44 C24 34 24 22 24 6" stroke="#8aa58f" stroke-width="2" />
+    <g fill="#e2bd78" stroke="#c99b4f" stroke-width="1">
+      <ellipse cx="24" cy="8" rx="3" ry="5" />
+      <ellipse cx="19.5" cy="14" rx="2.8" ry="4.8" transform="rotate(-32 19.5 14)" />
+      <ellipse cx="28.5" cy="14" rx="2.8" ry="4.8" transform="rotate(32 28.5 14)" />
+      <ellipse cx="19.5" cy="21" rx="2.8" ry="4.8" transform="rotate(-32 19.5 21)" />
+      <ellipse cx="28.5" cy="21" rx="2.8" ry="4.8" transform="rotate(32 28.5 21)" />
+      <ellipse cx="19.5" cy="28" rx="2.8" ry="4.8" transform="rotate(-32 19.5 28)" />
+      <ellipse cx="28.5" cy="28" rx="2.8" ry="4.8" transform="rotate(32 28.5 28)" />
+    </g>
+    <path d="M24 38 C29 35 33 36 36 33" stroke="#8aa58f" stroke-width="2" />
+    <path d="M36 33 C33 31 30 32 29 35" fill="#b9cdb9" stroke="#8aa58f" stroke-width="1.2" />
+  </g>
+</svg>

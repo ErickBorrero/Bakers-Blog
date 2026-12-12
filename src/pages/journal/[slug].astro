@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeCard from '../../components/react/RecipeCard';
+import PinButton from '../../components/PinButton.astro';
+import { getJournal, type JournalEntry } from '../../lib/contentful';
+import { imgUrl, srcSet, pinImage, shareImage } from '../../lib/images';
+import { richTextToHtml, hasText } from '../../lib/richtext';
+import { journalJsonLd, absUrl } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const entries = await getJournal();
+  return entries.map((entry, i) => ({
+    params: { slug: entry.slug },
+    props: { entry, newer: entries[i - 1] ?? null, older: entries[i + 1] ?? null },
+  }));
+}
+
+const { entry, newer, older } = Astro.props as {
+  entry: JournalEntry; newer: JournalEntry | null; older: JournalEntry | null;
+};
+const pretty = new Date(entry.date).toLocaleDateString('en-US', {
+  weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+const cover = entry.cover ?? entry.photos[0] ?? null;
+const photos = entry.cover ? entry.photos : entry.photos.slice(1);
+---
+<BaseLayout
+  title={entry.title}
+  description={entry.summary || `${entry.title}, from the kitchen journal.`}
+  image={cover ? shareImage(cover) : undefined}
+  type="article"
+  jsonLd={journalJsonLd(entry)}
+>
+  <article class="journal">
+    <header class="wrap wrap--narrow journal__head">
+      <p class="crumbs"><a href="/journal/">Kitchen journal</a></p>
+      <time datetime={entry.date.slice(0, 10)} class="journal__date">{pretty}</time>
+      <h1>{entry.title}</h1>
+      {entry.summary && <p class="lede">{entry.summary}</p>}
+    </header>
+
+    {cover && (
+      <figure class="wrap wrap--narrow journal__cover">
+        <img
+          src={imgUrl(cover, { w: 1000 })}
+          srcset={srcSet(cover, [500, 800, 1200])}
+          sizes="(min-width: 46rem) 44rem, 100vw"
+          alt={cover.alt || entry.title}
+          width={cover.width}
+          height={cover.height}
+          fetchpriority="high"
+        />
+      </figure>
+    )}
+
+    {hasText(entry.body) && <div class="wrap wrap--narrow prose" set:html={richTextToHtml(entry.body)} />}
+
+    {photos.length > 0 && (
+      <section class="wrap gallery" aria-label="Photos">
+        {photos.map((img) => (
+          <img
+            src={imgUrl(img, { w: 800 })}
+            srcset={srcSet(img, [400, 800, 1200])}
+            sizes="(min-width: 48rem) 30vw, 90vw"
+            alt={img.alt}
+            width={img.width}
+            height={img.height}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
+      </section>
+    )}
+
+    {cover && (
+      <div class="wrap wrap--narrow no-print">
+        <PinButton pageUrl={absUrl(`/journal/${entry.slug}/`)} media={pinImage(cover)} description={entry.title} />
+      </div>
+    )}
+
+    {entry.recipes.length > 0 && (
+      <section class="wrap section" aria-labelledby="made-h">
+        <h2 id="made-h">{entry.recipes.length === 1 ? 'The recipe' : 'The recipes'}</h2>
+        <div class="recipe-grid">{entry.recipes.map((r) => <RecipeCard recipe={r} />)}</div>
+      </section>
+    )}
+
+    <nav class="wrap wrap--narrow pager" aria-label="More journal entries">
+      {older ? <a href={`/journal/${older.slug}/`} rel="prev"><span>Earlier</span>{older.title}</a> : <span />}
+      {newer ? <a href={`/journal/${newer.slug}/`} rel="next" class="pager__next"><span>Later</span>{newer.title}</a> : <span />}
+    </nav>
+  </article>
+</BaseLayout>

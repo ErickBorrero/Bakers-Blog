@@ -1,0 +1,32 @@
+---
+import type { JournalEntry } from '../lib/contentful';
+import { imgUrl, srcSet } from '../lib/images';
+
+interface Props { entry: JournalEntry }
+const { entry } = Astro.props;
+const date = new Date(entry.date);
+const pretty = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const cover = entry.cover ?? entry.photos[0] ?? null;
+---
+<article class="journal-card">
+  <a href={`/journal/${entry.slug}/`} class="journal-card__link">
+    {cover && (
+      <img
+        class="journal-card__photo"
+        src={imgUrl(cover, { w: 480, h: 480, fit: 'fill' })}
+        srcset={srcSet(cover, [240, 480, 720], 1)}
+        sizes="(min-width: 40rem) 9rem, 6rem"
+        alt=""
+        width="480"
+        height="480"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+    <div>
+      <time datetime={entry.date.slice(0, 10)} class="journal-card__date">{pretty}</time>
+      <h3 class="journal-card__title">{entry.title}</h3>
+      {entry.summary && <p class="journal-card__summary">{entry.summary}</p>}
+    </div>
+  </a>
+</article>

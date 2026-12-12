@@ -1,70 +1,99 @@
-# Getting Started with Create React App
+# Nuraika's Daily Bread
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A recipe box and kitchen journal for Nuraika. It's built with [Astro](https://astro.build) and uses React for the interactive bits. Content comes from [Contentful](https://www.contentful.com), and the site is hosted free on [Netlify](https://www.netlify.com).
 
-## Available Scripts
+**How it works, in one sentence:** Nuraika publishes a recipe or journal entry in Contentful, Netlify rebuilds the site about a minute later, and the new page appears. No code changes are needed, ever.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Where things live
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```
+src/
+  site.config.ts        ← Site name, tagline, verse, features. Change the name HERE.
+  styles/global.css     ← All colours and fonts (top of the file)
+  pages/                ← One file per page or page type (Astro's file-based routing)
+    index.astro           Home
+    recipes/index.astro   Recipe box with search and tag filter
+    recipes/[slug].astro  One page per recipe, generated from Contentful
+    journal/…             Same for journal entries
+    about.astro           Built from the Author entry
+    sitemap.xml.ts, robots.txt.ts, manifest.webmanifest.ts
+  components/
+    *.astro               Plain HTML pieces (header, footer, cards)
+    react/*.tsx           Interactive pieces (search, ingredient scaler, star ratings)
+  lib/
+    contentful.ts         All Contentful fetching and clean-up
+    recipe-utils.ts       Times, ingredient scaling, slugs (tested in /tests)
+    seo.ts                Google/Pinterest recipe data
+netlify/functions/ratings.mjs   Star ratings API (optional feature)
+contentful/migrations/          One-time content model updates
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+**Astro in 30 seconds:** an `.astro` file is HTML with a `---` fence at the top where you write JavaScript that runs at build time (fetching data and so on). React components render to plain HTML unless you add a `client:*` directive (like `client:load`), which makes them interactive in the browser. That's how this site ships almost no JavaScript.
 
-### `npm test`
+## Changing the site name
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Edit `name` (and `shortName`) in `src/site.config.ts`. The header, footer, page titles, Google/Pinterest data, sitemap and home-screen app name all update.
 
-### `npm run build`
+## Running it on your computer
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+You need Node.js 22.23 or newer (`nvm install 24` then `nvm use 24`).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+cp .env.example .env     # then fill in your Contentful values
+npm run dev              # http://localhost:4321
+npm test                 # tests for ingredient scaling and time parsing
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Set `CONTENTFUL_USE_PREVIEW=true` in `.env` to see unpublished drafts locally.
 
-### `npm run eject`
+## One-time Contentful update (do this first)
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+This adds the new fields: web address (slug), times in minutes, notes, extra photos, and the Journal fields. It also copies over the existing Cinnamon Rolls data.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. In Contentful, go to **Settings → CMA tokens → Create personal access token**. Put it in `.env` as `CONTENTFUL_MANAGEMENT_TOKEN`.
+2. Run `npm run migrate -- 01`. It shows the planned changes and asks before applying them.
+3. Open Cinnamon Rolls in Contentful and check the new "(minutes)" fields have numbers in them.
+4. Run `npm run migrate -- 02` to remove the old text time fields.
+5. Delete the token from Contentful and from `.env`. The website never needs it.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The site works both before and after the migration, so the order isn't fragile.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Putting it online (Netlify, free)
 
-## Learn More
+1. Go to [app.netlify.com](https://app.netlify.com), choose **Add new site → Import from Git**, and pick this GitHub repo. The build settings come from `netlify.toml`.
+2. Under **Site configuration → Environment variables**, add `CONTENTFUL_SPACE_ID`, `CONTENTFUL_DELIVERY_TOKEN` and `CONTENTFUL_PREVIEW_TOKEN`.
+3. Deploy. You'll get an address like `something.netlify.app`. Rename it under **Site configuration → Change site name** (e.g. `nuraikas-daily-bread`).
+4. When you get your own domain, add it in Netlify under **Domain management**, and set an environment variable `SITE_URL=https://yourdomain.com`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Auto-rebuild on publish
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. In Netlify, go to **Site configuration → Build & deploy → Build hooks → Add build hook** (name: "Contentful"), and copy the URL.
+2. In Contentful, go to **Settings → Webhooks → Add Webhook**. Paste the URL, set Method to POST, and under Triggers select only **Entry: Publish, Unpublish** and **Asset: Publish, Unpublish**.
 
-### Code Splitting
+From then on, publishing in Contentful updates the site in about a minute.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Pinterest and Google
 
-### Analyzing the Bundle Size
+- Every recipe page includes schema.org `Recipe` data, which Google uses for recipe results and Pinterest uses for **Rich Pins** (ingredients and times show on the pin). Pinterest picks this up automatically once the site is live. You can check a page with [Google's Rich Results Test](https://search.google.com/test/rich-results).
+- Submit `https://your-site/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) to get found faster.
+- Put her Pinterest username in `site.config.ts` (`pinterestUsername`) to add a "Follow on Pinterest" link.
+- Tall (portrait) main photos work best on Pinterest. Share images are cropped to 2:3 automatically.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Star ratings (optional, removable)
 
-### Making a Progressive Web App
+Ratings are stored in Netlify Blobs, which is free with nothing to set up. They only work on Netlify; locally, the stars just don't appear.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- **Turn off:** set `features.ratings: false` in `src/site.config.ts`.
+- **Remove entirely:** also delete `netlify/functions/ratings.mjs`, `src/components/react/StarRating.tsx`, and `@netlify/blobs` from `package.json`. Nothing else references them.
 
-### Advanced Configuration
+## For Nuraika: adding content from your phone
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Contentful works in your phone's browser at [app.contentful.com](https://app.contentful.com). Add it to your home screen for quick access.
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Journal entry:** Content → Add entry → Journal Entry. Only the **title** is required. Add photos and a few lines, then tap **Publish**.
+- **Recipe:** Content → Add entry → Recipe. Type the title (the web address fills itself in). Add ingredients one at a time, pressing Enter after each. Use a numbered list for the instructions.
+- **Ingredient groups:** add an ingredient line ending in a colon, like `For the filling:`, and it becomes a heading.
+- **Photo descriptions:** set a description on each photo when uploading it. It's read aloud to blind visitors and helps Google too.

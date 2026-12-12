@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RecipeCard from '../components/react/RecipeCard';
+import JournalCard from '../components/JournalCard.astro';
+import { site } from '../site.config';
+import { getRecipes, getJournal } from '../lib/contentful';
+import { imgUrl, srcSet, shareImage } from '../lib/images';
+import { websiteJsonLd } from '../lib/seo';
+
+const recipes = await getRecipes();
+const journal = await getJournal();
+const latestJournal = journal.slice(0, 3);
+const heroRecipe = recipes.find((r) => r.image) ?? null;
+const latestRecipes = recipes.filter((r) => r !== heroRecipe).slice(0, 6);
+---
+<BaseLayout jsonLd={websiteJsonLd()} image={heroRecipe?.image ? shareImage(heroRecipe.image) : undefined}>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="hero__words">
+        <h1 class="hero__title">{site.name}</h1>
+        <p class="hero__tagline">{site.tagline}</p>
+        <p class="hero__verse">
+          “{site.verse.text}”
+          <span>{site.verse.reference}</span>
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/recipes/">Browse recipes</a>
+          <a class="btn" href="/journal/">Read the journal</a>
+        </div>
+      </div>
+
+      {heroRecipe?.image && (
+        <a class="hero__feature" href={`/recipes/${heroRecipe.slug}/`}>
+          <img
+            src={imgUrl(heroRecipe.image, { w: 800, h: 1000, fit: 'fill' })}
+            srcset={srcSet(heroRecipe.image, [480, 800, 1200], 1.25)}
+            sizes="(min-width: 56rem) 26rem, 80vw"
+            alt={heroRecipe.image.alt || heroRecipe.title}
+            width="800"
+            height="1000"
+            fetchpriority="high"
+          />
+          <span class="hero__feature-card">
+            <span class="hero__feature-label">Fresh from the oven</span>
+            <span class="hero__feature-title">{heroRecipe.title}</span>
+          </span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  {latestRecipes.length > 0 && (
+    <section class="section wrap" aria-labelledby="latest-recipes">
+      <div class="section__head">
+        <h2 id="latest-recipes">Latest recipes</h2>
+        <a href="/recipes/">See all {recipes.length} recipes</a>
+      </div>
+      <div class="recipe-grid">
+        {latestRecipes.map((r) => <RecipeCard recipe={r} />)}
+      </div>
+    </section>
+  )}
+
+  {recipes.length === 0 && (
+    <section class="section wrap empty">
+      <p>Recipes are on their way. Check back soon.</p>
+    </section>
+  )}
+
+  {latestJournal.length > 0 && (
+    <section class="section section--blush" aria-labelledby="latest-journal">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="latest-journal">From the kitchen journal</h2>
+          <a href="/journal/">All journal entries</a>
+        </div>
+        <div class="journal-list">
+          {latestJournal.map((e) => <JournalCard entry={e} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

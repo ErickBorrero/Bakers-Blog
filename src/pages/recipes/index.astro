@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeSearch from '../../components/react/RecipeSearch';
+import { getRecipes, getTags, summaryOf } from '../../lib/contentful';
+import { site } from '../../site.config';
+
+const recipes = (await getRecipes()).map(summaryOf);
+const tags = (await getTags()).map((t) => t.tag);
+---
+<BaseLayout title="Recipes" description={`Every recipe from ${site.name}: breads, sweets and everyday bakes.`}>
+  <div class="wrap page-head">
+    <h1>Recipes</h1>
+    <p class="lede">Everything I bake, all in one recipe box.</p>
+  </div>
+  <div class="wrap">
+    <RecipeSearch client:load recipes={recipes} tags={tags} />
+  </div>
+</BaseLayout>
