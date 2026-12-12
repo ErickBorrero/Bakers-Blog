@@ -1,0 +1,56 @@
+# Checks that the site builds on every push. Netlify does the real deploys;
+# this just catches problems early and reports them on GitHub.
+name: Build check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Add these under Settings > Secrets and variables > Actions to build
+      # with real content. Without them the build still runs, with no content,
+      # which checks that all the code compiles.
+      CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+      CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
+      CONTENTFUL_OFFLINE: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN == '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install
+        run: |
+          set -o pipefail
+          npm install --no-audit --no-fund 2>&1 | tee install.log || {
+            grep -iE "err|error" install.log | head -10 | sed 's/^/::error title=npm install::/'; exit 1; }
+
+      - name: Test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test.log || {
+            grep -E "not ok|Error|expected|actual" test.log | head -10 | sed 's/^/::error title=tests::/'; exit 1; }
+
+      - name: Build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log || {
+            grep -iE "error|failed|cannot|unexpected|not found|\.astro:|\.tsx?:" build.log | head -10 | sed 's/^/::error title=build::/'
+            tail -n 5 build.log | sed 's/^/::error title=build tail::/'
+            exit 1; }
+
+      - name: Report what was built
+        run: |
+          pages=$(find dist -name 'index.html' | sed 's#^dist##; s#index.html$##' | sort | tr '\n' ' ')
+          echo "::notice title=Pages built::$pages"
+          for f in dist/recipes/*/index.html; do
+            [ -f "$f" ] || continue
+            ld=$(grep -c '"@type":"Recipe"' "$f" || true)
+            echo "::notice title=Recipe data::$f has Recipe JSON-LD: $ld"
+          done
+          [ -f dist/sitemap.xml ] && echo "::notice title=Sitemap::$(grep -c '<url>' dist/sitemap.xml) URLs"

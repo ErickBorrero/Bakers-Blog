@@ -91,6 +91,8 @@ function client() {
 
 /** Fetches every entry of a type, page by page, so it scales past 1,000 entries. */
 async function getAll(contentType: string, extra: Record<string, unknown> = {}): Promise<any[]> {
+  // Build-check mode with no Contentful keys: build every page type with no content.
+  if (env('CONTENTFUL_OFFLINE') === 'true') return [];
   const c = client();
   const pageSize = 200;
   const items: any[] = [];
