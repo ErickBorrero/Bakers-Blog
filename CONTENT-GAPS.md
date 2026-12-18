@@ -6,12 +6,12 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-18 (15 published recipes, 12 drafts)._
+_Last checked against Contentful: 2026-12-18 (20 published recipes, 9 drafts)._
 
 ## Drafts waiting to publish
 
 A recipe is only published once it has a title, a description, a main photo (Nuraika's own),
-ingredients and steps. These 12 are saved in Contentful as drafts. Everything is filled in
+ingredients and steps. These 9 are saved in Contentful as drafts. Everything is filled in
 except what's listed. Add the photo, then publish.
 
 | Draft | Still needed | Also open |
@@ -19,15 +19,12 @@ except what's listed. Add the photo, then publish.
 | Candied Nuts | main photo | prep time, servings (printout only says "makes about 6 cups") |
 | Artichoke Dip | main photo | prep time, cook time, servings |
 | Chicken Pot Pie | main photo | **bake time and pan size** (the card only says "bake until golden brown"), prep time, servings |
-| Pastelillos de Guayaba | main photo | times, servings |
 | Canned Biscuit Cream Cheese Donuts | main photo | times, servings |
 | Scones | main photo | prep time, servings |
 | Instant Chai Latte Powder | main photo | prep time, servings |
 | Sugar Cookies | main photo | — |
 | Best Apple Crumble | main photo | — |
-| Homemade Fried Chicken, Chicken Strips & Nuggets | main photo | prep time, cook time, servings (amounts are "as much as you like") |
 | Homemade Seasoned Canned Beans | main photo | prep time, cook time, servings |
-| Homemade Yellow Rice | main photo | prep time, cook time, servings |
 
 ## Things to confirm (best guesses already on the site)
 
@@ -37,8 +34,10 @@ except what's listed. Add the photo, then publish.
 - [ ] **Pastelillos de Guayaba**: Nuraika asked to combine the binder's two versions, so the recipe has two sections: "Classic pastelillos" (400°F, guava slices) and "Melted guava squares" (350°F). In the melted version the card said "mix in a small water, sugar and paste". It's written as a small saucepan with the 3 tbsp of powdered sugar, keeping the extra 1 cup for sprinkling.
 - [ ] **Tall and Creamy Cheesecake**: the printout had handwritten arrows and an underline around "Reduce the oven temperature to 325°F". They were treated as emphasis only. Check whether they meant a change.
 - [ ] **Homemade White Rice**: the water guide says "1 to 1 1/2 cups of water per cup of rice" but also "add 1 1/2 to 2 extra cups" for soft long-grain rice. Both are kept as written. Check what "extra" is measured against (e.g. 2 cups rice = 3 cups water).
-- [ ] **Crusty French Loaf**: the main photo is still the old recipe's loaves (2 loaves; this recipe makes 1). Swap in a photo of the new loaf when there is one. No source credit was added (the printout's "Test Kitchen Tip" suggests it came from a recipe site); add one if it isn't Nuraika's own.
-- [ ] **Tres Leches Cake**: the recipe came from a YouTube video description with no channel name visible, so no credit was added. The mixing step ("mix the cake ingredients, pour into a greased pan") and whipping the cream with the sugar were filled in because the original skips them. The main photo is small (440px wide); swap in a full-size one if available.
+- [ ] **Homemade French Bread** (renamed back from "Crusty French Loaf"): the main photo is still the old recipe's loaves; a new photo of two loaves is in the gallery. Make it the main photo? No source credit was added (the printout's "Test Kitchen Tip" suggests it came from a recipe site); add one if it isn't Nuraika's own.
+- [ ] **Tres Leches Cake**: the recipe came from a YouTube video description with no channel name visible, so no credit was added. The mixing step ("mix the cake ingredients, pour into a greased pan") and whipping the cream with the sugar were filled in because the original skips them.
+- [ ] **Brioche Bread**: the notes add a one-line explanation of the windowpane test that isn't in the Delish printout. One of the dough photos shows a cinnamon-sugar pan; add a cinnamon version to the notes if Nuraika makes one.
+- [ ] **Homemade Yellow Rice**: the gallery photo shows red beans mixed in. Add beans to the notes as a variation?
 - [ ] **Binder recipes** (Artichoke Dip, Chicken Pot Pie, Pastelillos, Donuts, Scones, Chai): the cards had no descriptions, so new ones were written. No source credit was added; add one if any aren't Nuraika's own.
 
 - [ ] **Best Farmer's Market Banana Bread**: flour amount. The first digit was hidden by the binder ring, so it's entered as **3 1/2 cups** as a guess.
@@ -60,7 +59,7 @@ Calories are optional but help.
 | Apple Pecan Pie Cheesecake | servings, calories (the printout only gave whole-cake values) |
 | The Original Toll House Cookies | prep time, calories |
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
-| Crusty French Loaf (replaced Homemade French Bread) | calories |
+| Homemade French Bread | calories |
 | Boston Market Sweet Potato Casserole | calories |
 | Homemade White Rice | prep time, servings, calories |
 | Homemade Fresh Parcha Juice | prep time, yield, calories, amount of parcha (recipe says "fresh parcha" without a number) |
@@ -68,11 +67,16 @@ Calories are optional but help.
 | Homemade Vanilla Extract | prep time, yield, calories (total time is 6 to 12 months of steeping) |
 | Homemade Strawberry Syrup for Drinks | prep time, yield (how much it makes), calories |
 | Tres Leches Cake | prep time, total time, servings, calories; **pan size** (the recipe doesn't say) |
+| Pastelillos de Guayaba | prep time, bake time, servings, calories |
+| Homemade Fried Chicken, Chicken Strips & Nuggets | prep time, cook time, servings (amounts are "as much as you like"), calories |
+| Homemade Yellow Rice | prep time, cook time, servings, calories |
+| Homemade Lemon-Infused Honey | prep time, yield, calories |
+| Brioche Bread | calories |
 | Tall and Creamy Cheesecake | servings (blank because the printout says 12 to 16; it's in the notes), calories |
 
 ## Photos (nice to have)
 
-- [ ] Extra gallery photos for: Banana Bread, Crusty French Loaf, Sweet Potato Casserole. A step photo or a slice shot gives Pinterest more images to pin.
+- [ ] Extra gallery photos for: Banana Bread, Sweet Potato Casserole. A step photo or a slice shot gives Pinterest more images to pin.
 - [ ] Check every photo has a **description** in Contentful (Media → photo → Description). The site uses it as the image's alt text, which helps Google Images and screen readers. Example: "Sliced walnut banana bread on a cutting board".
 - [ ] Tall (portrait) main photos do best on Pinterest.
 
