@@ -55,7 +55,7 @@ Calories are optional but help.
 | Sofrito | prep time, cook time, total time, servings (e.g. "makes 2 jars"), calories |
 | Flan de Queso | prep time, cook time, total time, servings, calories. The description is very short (one line), so a sentence or two more would help |
 | Apple Pecan Pie Cheesecake | servings, calories (the printout only gave whole-cake values) |
-| The Original Toll House Cookies | prep time, calories |
+| Classic Chocolate Chip Cookie | prep time, calories |
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
 | Homemade French Bread | calories |
 | Boston Market Sweet Potato Casserole | calories |
@@ -82,7 +82,7 @@ Calories are optional but help.
 
 ## Cleanup
 
-- [ ] Delete the stray unpublished draft photo in Contentful (asset `71XHVl09oVNaqeuS10rqmo`, left over from the Toll House cookies).
+- [ ] Delete the stray unpublished draft photo in Contentful (asset `71XHVl09oVNaqeuS10rqmo`, left over from the Classic Chocolate Chip Cookie).
 
 ## Site setup (one-time)
 
