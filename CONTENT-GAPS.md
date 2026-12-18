@@ -6,12 +6,12 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-18 (13 published recipes, 13 drafts)._
+_Last checked against Contentful: 2026-12-18 (14 published recipes, 12 drafts)._
 
 ## Drafts waiting to publish
 
 A recipe is only published once it has a title, a description, a main photo (Nuraika's own),
-ingredients and steps. These 13 are saved in Contentful as drafts. Everything is filled in
+ingredients and steps. These 12 are saved in Contentful as drafts. Everything is filled in
 except what's listed. Add the photo, then publish.
 
 | Draft | Still needed | Also open |
@@ -28,7 +28,6 @@ except what's listed. Add the photo, then publish.
 | Homemade Fried Chicken, Chicken Strips & Nuggets | main photo | prep time, cook time, servings (amounts are "as much as you like") |
 | Homemade Seasoned Canned Beans | main photo | prep time, cook time, servings |
 | Homemade Yellow Rice | main photo | prep time, cook time, servings |
-| Homemade White Rice | main photo | prep time, servings |
 
 ## Things to confirm (best guesses already on the site)
 
@@ -40,7 +39,7 @@ except what's listed. Add the photo, then publish.
 - [ ] **Homemade White Rice**: the water guide says "1 to 1 1/2 cups of water per cup of rice" but also "add 1 1/2 to 2 extra cups" for soft long-grain rice. Both are kept as written. Check what "extra" is measured against (e.g. 2 cups rice = 3 cups water).
 - [ ] **Crusty French Loaf**: the main photo is still the old recipe's loaves (2 loaves; this recipe makes 1). Swap in a photo of the new loaf when there is one. No source credit was added (the printout's "Test Kitchen Tip" suggests it came from a recipe site); add one if it isn't Nuraika's own.
 - [ ] **Tres Leches Cake**: the recipe came from a YouTube video description with no channel name visible, so no credit was added. The mixing step ("mix the cake ingredients, pour into a greased pan") and whipping the cream with the sugar were filled in because the original skips them. The main photo is small (440px wide); swap in a full-size one if available.
-- [ ] **Recipe links**: the link fix is live. "White rice" in Chicken and Dumplings now links to Homemade White Rice (saved, not yet republished). It only shows as a link once White Rice is published, which needs its photo.
+- [ ] **Recipe links**: the link fix is live. "White rice" in Chicken and Dumplings now links to Homemade White Rice (saved, not yet republished). White Rice is now published, so republishing Chicken and Dumplings will make the link live.
 - [ ] **Binder recipes** (Artichoke Dip, Chicken Pot Pie, Pastelillos, Donuts, Scones, Chai): the cards had no descriptions, so new ones were written. No source credit was added; add one if any aren't Nuraika's own.
 
 - [ ] **Best Farmer's Market Banana Bread**: flour amount. The first digit was hidden by the binder ring, so it's entered as **3 1/2 cups** as a guess.
@@ -64,6 +63,7 @@ Calories are optional but help.
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
 | Crusty French Loaf (replaced Homemade French Bread) | calories |
 | Boston Market Sweet Potato Casserole | calories |
+| Homemade White Rice | **main photo** (published without one so recipe links could be tested), prep time, servings, calories |
 | Homemade Chicken and Dumplings | prep time, cook time, servings, calories |
 | Homemade Vanilla Extract | prep time, yield, calories (total time is 6 to 12 months of steeping) |
 | Homemade Strawberry Syrup for Drinks | prep time, yield (how much it makes), calories |
@@ -72,7 +72,7 @@ Calories are optional but help.
 
 ## Photos (nice to have)
 
-- [ ] Extra gallery photos for: Banana Bread, Sofrito, Crusty French Loaf, Sweet Potato Casserole, Cinnamon Rolls. A step photo or a slice shot gives Pinterest more images to pin.
+- [ ] Extra gallery photos for: Banana Bread, Crusty French Loaf, Sweet Potato Casserole, Cinnamon Rolls. A step photo or a slice shot gives Pinterest more images to pin.
 - [ ] Check every photo has a **description** in Contentful (Media → photo → Description). The site uses it as the image's alt text, which helps Google Images and screen readers. Example: "Sliced walnut banana bread on a cutting board".
 - [ ] Tall (portrait) main photos do best on Pinterest.
 
