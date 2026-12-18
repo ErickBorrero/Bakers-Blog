@@ -234,6 +234,10 @@ a:hover { text-decoration-thickness: 2px; }
 .tick input:checked { background: var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; }
 .tick input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--sage); }
 .ingredients__footer { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+/* Keep the footer buttons exactly one ruled line tall. Otherwise (on phones, where
+   "Keep screen on" shows and Method stacks below Ingredients) they push every line
+   after them off the ruled lines. */
+.ingredients__footer .link-btn { padding: 0; line-height: var(--ruled); min-height: var(--ruled); }
 
 .method ol { counter-reset: step; list-style: none; padding: 0; margin: 0; }
 .method ol > li { counter-increment: step; position: relative; padding-left: 2.25rem; }
