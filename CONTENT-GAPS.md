@@ -6,12 +6,12 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-18 (8 published recipes, 10 drafts)._
+_Last checked against Contentful: 2026-12-18 (8 published recipes, 11 drafts)._
 
 ## Drafts waiting to publish
 
 A recipe is only published once it has a title, a description, a main photo (Nuraika's own),
-ingredients and steps. These 10 are saved in Contentful as drafts. Everything is filled in
+ingredients and steps. These 11 are saved in Contentful as drafts. Everything is filled in
 except what's listed. Add the photo, then publish.
 
 | Draft | Still needed | Also open |
@@ -26,6 +26,7 @@ except what's listed. Add the photo, then publish.
 | Instant Chai Latte Powder | main photo | prep time, servings |
 | Sugar Cookies | main photo | — |
 | Best Apple Crumble | main photo | — |
+| Homemade Fried Chicken, Chicken Strips & Nuggets | main photo | prep time, cook time, servings (amounts are "as much as you like") |
 
 ## Things to confirm (best guesses already on the site)
 
