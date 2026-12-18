@@ -39,7 +39,7 @@ export const site = {
   locale: 'en_US',
 
   /** Optional: her Pinterest username, e.g. 'nuraikabakes'. Adds a "Follow on Pinterest" link. */
-  pinterestUsername: '',
+  pinterestUsername: 'nxjune',
 
   /**
    * Switch optional features on or off. Turning one off removes it from the

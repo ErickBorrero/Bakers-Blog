@@ -79,7 +79,8 @@ From then on, publishing in Contentful updates the site in about a minute.
 
 - Every recipe page includes schema.org `Recipe` data, which Google uses for recipe results and Pinterest uses for **Rich Pins** (ingredients and times show on the pin). Pinterest picks this up automatically once the site is live. You can check a page with [Google's Rich Results Test](https://search.google.com/test/rich-results).
 - Submit `https://your-site/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) to get found faster.
-- Put her Pinterest username in `site.config.ts` (`pinterestUsername`) to add a "Follow on Pinterest" link.
+- Her Pinterest username (`nxjune`) is set in `site.config.ts` (`pinterestUsername`), which adds a "Follow on Pinterest" link in the footer.
+- Missing recipe details and things to confirm are tracked in [CONTENT-GAPS.md](CONTENT-GAPS.md).
 - Tall (portrait) main photos work best on Pinterest. Share images are cropped to 2:3 automatically.
 
 ## Star ratings (optional, removable)
