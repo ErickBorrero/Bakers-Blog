@@ -1,6 +1,9 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  # Skip builds that don't change the site (docs-only pushes, non-main branches).
+  # Contentful publishes always build. See scripts/netlify-ignore.sh.
+  ignore = "bash scripts/netlify-ignore.sh"
 
 [build.environment]
   NODE_VERSION = "24"
