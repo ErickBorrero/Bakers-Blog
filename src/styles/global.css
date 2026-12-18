@@ -212,6 +212,10 @@ a:hover { text-decoration-thickness: 2px; }
   display: grid; gap: 0 2.5rem;
   padding: var(--ruled) clamp(1.25rem, 4vw, 2.5rem);
   background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--ruled) - 1px), var(--rule) calc(var(--ruled) - 1px), var(--rule) var(--ruled));
+  /* Text sits in the middle of each ruled line (its baseline lands about 2/3 of the way down),
+     so lift the rules by a quarter line. That puts each rule just under the words, the way
+     handwriting rests on a real recipe card, with descenders (g, p, y) dipping past it. */
+  background-position: 0 calc(var(--ruled) * -0.25);
   line-height: var(--ruled);
 }
 @media (min-width: 52rem) { .index-card__body { grid-template-columns: minmax(16rem, 2fr) 3fr; } }
