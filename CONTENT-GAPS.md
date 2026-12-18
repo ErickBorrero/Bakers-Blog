@@ -6,18 +6,17 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-18 (8 published recipes, 14 drafts)._
+_Last checked against Contentful: 2026-12-18 (9 published recipes, 13 drafts)._
 
 ## Drafts waiting to publish
 
 A recipe is only published once it has a title, a description, a main photo (Nuraika's own),
-ingredients and steps. These 14 are saved in Contentful as drafts. Everything is filled in
+ingredients and steps. These 13 are saved in Contentful as drafts. Everything is filled in
 except what's listed. Add the photo, then publish.
 
 | Draft | Still needed | Also open |
 |---|---|---|
 | Candied Nuts | main photo | prep time, servings (printout only says "makes about 6 cups") |
-| Tall and Creamy Cheesecake | main photo | servings field is blank because the printout says 12 to 16 (it's in the notes) |
 | Artichoke Dip | main photo | prep time, cook time, servings |
 | Chicken Pot Pie | main photo | **bake time and pan size** (the card only says "bake until golden brown"), prep time, servings |
 | Pastelillos de Guayaba | main photo | times, servings |
@@ -63,6 +62,7 @@ Calories are optional but help.
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
 | Crusty French Loaf (replaced Homemade French Bread) | calories |
 | Boston Market Sweet Potato Casserole | calories |
+| Tall and Creamy Cheesecake | servings (blank because the printout says 12 to 16; it's in the notes), calories |
 
 ## Photos (nice to have)
 
