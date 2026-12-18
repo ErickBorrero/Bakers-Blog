@@ -6,9 +6,35 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-17 (8 recipes)._
+_Last checked against Contentful: 2026-12-18 (8 published recipes, 10 drafts)._
+
+## Drafts waiting to publish
+
+A recipe is only published once it has a title, a description, a main photo (Nuraika's own),
+ingredients and steps. These 10 are saved in Contentful as drafts. Everything is filled in
+except what's listed. Add the photo, then publish.
+
+| Draft | Still needed | Also open |
+|---|---|---|
+| Candied Nuts | main photo | prep time, servings (printout only says "makes about 6 cups") |
+| Tall and Creamy Cheesecake | main photo | servings field is blank because the printout says 12 to 16 (it's in the notes) |
+| Artichoke Dip | main photo | prep time, cook time, servings |
+| Chicken Pot Pie | main photo | **bake time and pan size** (the card only says "bake until golden brown"), prep time, servings |
+| Pastelillos de Guayaba | main photo | times, servings |
+| Canned Biscuit Cream Cheese Donuts | main photo | times, servings |
+| Scones | main photo | prep time, servings |
+| Instant Chai Latte Powder | main photo | prep time, servings |
+| Sugar Cookies | main photo | — |
+| Best Apple Crumble | main photo | — |
 
 ## Things to confirm (best guesses already on the site)
+
+- [ ] **Chicken Pot Pie**: "add remaining ingredients" was read as everything except the crust and the cheese (the cheese goes on later). Check with Nuraika.
+- [ ] **Scones**: the steps use a beaten egg (egg wash) and sugar for sprinkling, but they aren't in the ingredients list. Add them?
+- [ ] **Scones**: the card said "gently mix and mix buttermilk". It's written as "gently mix in the fruit, then mix in the buttermilk."
+- [ ] **Pastelillos de Guayaba**: Nuraika asked to combine the binder's two versions, so the recipe has two sections: "Classic pastelillos" (400°F, guava slices) and "Melted guava squares" (350°F). In the melted version the card said "mix in a small water, sugar and paste". It's written as a small saucepan with the 3 tbsp of powdered sugar, keeping the extra 1 cup for sprinkling.
+- [ ] **Tall and Creamy Cheesecake**: the printout had handwritten arrows and an underline around "Reduce the oven temperature to 325°F". They were treated as emphasis only. Check whether they meant a change.
+- [ ] **Binder recipes** (Artichoke Dip, Chicken Pot Pie, Pastelillos, Donuts, Scones, Chai): the cards had no descriptions, so new ones were written. No source credit was added; add one if any aren't Nuraika's own.
 
 - [ ] **Best Farmer's Market Banana Bread**: flour amount. The first digit was hidden by the binder ring, so it's entered as **3 1/2 cups** as a guess.
 - [ ] **Sofrito**: the printout said "recao (cilantro)". It's been changed to **recao (culantro)** because cilantro is listed separately. Check with Nuraika.
