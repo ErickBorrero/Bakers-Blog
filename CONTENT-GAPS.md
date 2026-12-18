@@ -62,7 +62,7 @@ Calories are optional but help.
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
 | Crusty French Loaf (replaced Homemade French Bread) | calories |
 | Boston Market Sweet Potato Casserole | calories |
-| Homemade White Rice | **main photo** (published without one so recipe links could be tested), prep time, servings, calories |
+| Homemade White Rice | prep time, servings, calories |
 | Homemade Fresh Parcha Juice | prep time, yield, calories, amount of parcha (recipe says "fresh parcha" without a number) |
 | Homemade Chicken and Dumplings | prep time, cook time, servings, calories |
 | Homemade Vanilla Extract | prep time, yield, calories (total time is 6 to 12 months of steeping) |
@@ -72,7 +72,7 @@ Calories are optional but help.
 
 ## Photos (nice to have)
 
-- [ ] Extra gallery photos for: Banana Bread, Crusty French Loaf, Sweet Potato Casserole, Cinnamon Rolls. A step photo or a slice shot gives Pinterest more images to pin.
+- [ ] Extra gallery photos for: Banana Bread, Crusty French Loaf, Sweet Potato Casserole. A step photo or a slice shot gives Pinterest more images to pin.
 - [ ] Check every photo has a **description** in Contentful (Media → photo → Description). The site uses it as the image's alt text, which helps Google Images and screen readers. Example: "Sliced walnut banana bread on a cutting board".
 - [ ] Tall (portrait) main photos do best on Pinterest.
 
