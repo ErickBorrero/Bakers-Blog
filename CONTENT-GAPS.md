@@ -6,7 +6,7 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-18 (10 published recipes, 13 drafts)._
+_Last checked against Contentful: 2026-12-18 (11 published recipes, 13 drafts)._
 
 ## Drafts waiting to publish
 
@@ -63,6 +63,7 @@ Calories are optional but help.
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
 | Crusty French Loaf (replaced Homemade French Bread) | calories |
 | Boston Market Sweet Potato Casserole | calories |
+| Homemade Strawberry Syrup for Drinks | prep time, servings or yield (makes roughly 1 1/2 cups?), calories |
 | Tres Leches Cake | prep time, total time, servings, calories; **pan size** (the recipe doesn't say) |
 | Tall and Creamy Cheesecake | servings (blank because the printout says 12 to 16; it's in the notes), calories |
 
