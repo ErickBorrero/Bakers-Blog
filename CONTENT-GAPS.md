@@ -6,12 +6,12 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-18 (8 published recipes, 13 drafts)._
+_Last checked against Contentful: 2026-12-18 (8 published recipes, 14 drafts)._
 
 ## Drafts waiting to publish
 
 A recipe is only published once it has a title, a description, a main photo (Nuraika's own),
-ingredients and steps. These 13 are saved in Contentful as drafts. Everything is filled in
+ingredients and steps. These 14 are saved in Contentful as drafts. Everything is filled in
 except what's listed. Add the photo, then publish.
 
 | Draft | Still needed | Also open |
@@ -28,7 +28,8 @@ except what's listed. Add the photo, then publish.
 | Best Apple Crumble | main photo | — |
 | Homemade Fried Chicken, Chicken Strips & Nuggets | main photo | prep time, cook time, servings (amounts are "as much as you like") |
 | Homemade Seasoned Canned Beans | main photo | prep time, cook time, servings |
-| Homemade Yellow Rice | main photo | prep time, cook time, servings; **water-to-rice ratio** (it says "same as the white rice recipe", which isn't on the blog yet) |
+| Homemade Yellow Rice | main photo | prep time, cook time, servings |
+| Homemade White Rice | main photo | prep time, servings |
 
 ## Things to confirm (best guesses already on the site)
 
@@ -37,6 +38,8 @@ except what's listed. Add the photo, then publish.
 - [ ] **Scones**: the card said "gently mix and mix buttermilk". It's written as "gently mix in the fruit, then mix in the buttermilk."
 - [ ] **Pastelillos de Guayaba**: Nuraika asked to combine the binder's two versions, so the recipe has two sections: "Classic pastelillos" (400°F, guava slices) and "Melted guava squares" (350°F). In the melted version the card said "mix in a small water, sugar and paste". It's written as a small saucepan with the 3 tbsp of powdered sugar, keeping the extra 1 cup for sprinkling.
 - [ ] **Tall and Creamy Cheesecake**: the printout had handwritten arrows and an underline around "Reduce the oven temperature to 325°F". They were treated as emphasis only. Check whether they meant a change.
+- [ ] **Homemade White Rice**: the water guide says "1 to 1 1/2 cups of water per cup of rice" but also "add 1 1/2 to 2 extra cups" for soft long-grain rice. Both are kept as written. Check what "extra" is measured against (e.g. 2 cups rice = 3 cups water).
+- [ ] **Crusty French Loaf**: the main photo is still the old recipe's loaves (2 loaves; this recipe makes 1). Swap in a photo of the new loaf when there is one. No source credit was added (the printout's "Test Kitchen Tip" suggests it came from a recipe site); add one if it isn't Nuraika's own.
 - [ ] **Binder recipes** (Artichoke Dip, Chicken Pot Pie, Pastelillos, Donuts, Scones, Chai): the cards had no descriptions, so new ones were written. No source credit was added; add one if any aren't Nuraika's own.
 
 - [ ] **Best Farmer's Market Banana Bread**: flour amount. The first digit was hidden by the binder ring, so it's entered as **3 1/2 cups** as a guess.
@@ -58,12 +61,12 @@ Calories are optional but help.
 | Apple Pecan Pie Cheesecake | servings, calories (the printout only gave whole-cake values) |
 | The Original Toll House Cookies | prep time, calories |
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
-| Homemade French Bread | — (complete) |
+| Crusty French Loaf (replaced Homemade French Bread) | calories |
 | Boston Market Sweet Potato Casserole | calories |
 
 ## Photos (nice to have)
 
-- [ ] Extra gallery photos for: Banana Bread, Sofrito, French Bread, Sweet Potato Casserole, Cinnamon Rolls. A step photo or a slice shot gives Pinterest more images to pin.
+- [ ] Extra gallery photos for: Banana Bread, Sofrito, Crusty French Loaf, Sweet Potato Casserole, Cinnamon Rolls. A step photo or a slice shot gives Pinterest more images to pin.
 - [ ] Check every photo has a **description** in Contentful (Media → photo → Description). The site uses it as the image's alt text, which helps Google Images and screen readers. Example: "Sliced walnut banana bread on a cutting board".
 - [ ] Tall (portrait) main photos do best on Pinterest.
 
