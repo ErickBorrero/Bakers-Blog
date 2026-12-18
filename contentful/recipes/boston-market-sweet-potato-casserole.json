@@ -1,0 +1,39 @@
+{
+  "title": "Boston Market Sweet Potato Casserole",
+  "slug": "boston-market-sweet-potato-casserole",
+  "description": "Boston Market Sweet Potato Casserole is a creamy sweet potato side dish with marshmallows and streusel. Perfect for holidays, or any day!",
+  "prepMinutes": 20,
+  "cookMinutes": 25,
+  "totalMinutes": 45,
+  "servings": 12,
+  "calories": 475,
+  "tags": ["Side Dish", "Holiday", "Thanksgiving", "Casserole"],
+  "ingredients": [
+    "For the sweet potatoes:",
+    "3 1/2 - 4 pounds sweet potatoes, peeled and cut into 1\" pieces",
+    "4 tablespoons unsalted butter (1/2 stick)",
+    "3/4 cup packed light brown sugar",
+    "1/2 cup heavy cream",
+    "1 teaspoon kosher salt",
+    "1 tablespoon pure vanilla extract",
+    "1 teaspoon ground cinnamon",
+    "1/4 teaspoon ground nutmeg",
+    "For the topping:",
+    "2 cups mini marshmallows",
+    "1/2 cup all-purpose flour",
+    "4 tablespoons unsalted butter",
+    "6 tablespoons packed light brown sugar",
+    "1/4 cup old fashioned rolled oats",
+    "1/4 teaspoon ground cinnamon"
+  ],
+  "instructions": [
+    "Preheat oven to 350°F. Grease an 8\"x10\" casserole dish (8x8 or 9x9 works too).",
+    "Fill a large pot with sweet potato pieces and water. Bring to a boil over high heat. Cook until fork tender. Drain potatoes and place back into pot. Mash potatoes with a potato masher or blend with an electric mixer, until mostly smooth. Add remaining ingredients (except topping ingredients). Mix until combined.",
+    "Spoon sweet potatoes into casserole dish and smooth out. Sprinkle top of sweet potatoes with marshmallows.",
+    "Melt butter in a medium microwave safe bowl. Add remaining ingredients. Mix with a fork. Sprinkle over top of casserole.",
+    "Bake for 20-25 minutes until streusel is crisp and marshmallows are golden brown.",
+    "Serve and enjoy!"
+  ],
+  "notes": "Prepare the southern sweet potato casserole base the day before and place it in your baking dish. Then, bring it to room temperature the day of, add the marshmallows and streusel topping, and bake.\n\nRecipe adapted from Donna Elick, The Slow Roasted Italian.",
+  "imageAlt": "Sweet potato casserole topped with golden marshmallows and oat streusel"
+}
