@@ -16,6 +16,16 @@ const options: Partial<Options> = {
       const alt = escapeAttr(node.data.target.fields.description || node.data.target.fields.title || '');
       return `<figure class="rt-figure"><img src="${imgUrl(url, { w: 1200 })}" alt="${alt}" loading="lazy" decoding="async" /></figure>`;
     },
+    // Links to another recipe or journal post ("stir in the sofrito").
+    // If the linked entry isn't published yet, show just the words with no link.
+    [INLINES.ENTRY_HYPERLINK]: (node: any, next: any) => {
+      const target = node.data?.target;
+      const slug = target?.fields?.slug;
+      const type = target?.sys?.contentType?.sys?.id;
+      const base = type === 'recipe' ? '/recipes/' : type === 'blogPost' ? '/journal/' : null;
+      const text = next(node.content);
+      return slug && base ? `<a href="${base}${escapeAttr(slug)}/">${text}</a>` : text;
+    },
     // Links to other sites open in a new tab
     [INLINES.HYPERLINK]: (node: any, next: any) => {
       const href = escapeAttr(node.data.uri ?? '#');
