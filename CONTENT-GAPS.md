@@ -6,6 +6,8 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
+Wording that's generic or too close to its source site is tracked separately in [RECIPE-VOICE-REVIEW.md](RECIPE-VOICE-REVIEW.md).
+
 _Last checked against Contentful: 2026-12-18 (23 published recipes, 6 drafts)._
 
 ## Drafts waiting to publish
