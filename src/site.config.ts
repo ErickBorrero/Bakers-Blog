@@ -75,7 +75,7 @@ export const site = {
    */
   url:
     (typeof process !== 'undefined' && (process.env.SITE_URL || process.env.URL)) ||
-    'https://bakers-blog.netlify.app',
+    'https://nuryscorner.com',
 
   locale: 'en_US',
 
