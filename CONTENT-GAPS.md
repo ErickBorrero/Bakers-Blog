@@ -6,12 +6,12 @@ in Google (recipe cards show time, servings and calories) and on Pinterest Rich 
 
 When something is done, delete the line. When a new recipe is added with gaps, add it here.
 
-_Last checked against Contentful: 2026-12-18 (22 published recipes, 7 drafts)._
+_Last checked against Contentful: 2026-12-18 (23 published recipes, 6 drafts)._
 
 ## Drafts waiting to publish
 
 A recipe is only published once it has a title, a description, a main photo (Nuraika's own),
-ingredients and steps. These 7 are saved in Contentful as drafts. Everything is filled in
+ingredients and steps. These 6 are saved in Contentful as drafts. Everything is filled in
 except what's listed. Add the photo, then publish.
 
 | Draft | Still needed | Also open |
@@ -22,7 +22,6 @@ except what's listed. Add the photo, then publish.
 | Instant Chai Latte Powder | main photo | prep time, servings |
 | Sugar Cookies | main photo | — |
 | Best Apple Crumble | main photo | — |
-| Homemade Seasoned Canned Beans | main photo | prep time, cook time, servings |
 
 ## Things to confirm (best guesses already on the site)
 
@@ -58,6 +57,7 @@ Calories are optional but help.
 | Classic Chocolate Chip Cookie | prep time, calories |
 | Cinnamon Rolls | tags (Google uses the first tag as the recipe category), calories, notes |
 | Homemade French Bread | calories |
+| Homemade Seasoned Canned Beans | prep time, cook time, total time, servings, calories |
 | Boston Market Sweet Potato Casserole | calories |
 | Homemade White Rice | prep time, servings, calories |
 | Homemade Fresh Parcha Juice | prep time, yield, calories, amount of parcha (recipe says "fresh parcha" without a number) |
