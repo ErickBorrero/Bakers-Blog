@@ -6,6 +6,7 @@ import { getJournal, type JournalEntry } from '../../lib/contentful';
 import { imgUrl, srcSet, pinImage, shareImage } from '../../lib/images';
 import { richTextToHtml, hasText } from '../../lib/richtext';
 import { journalJsonLd, absUrl } from '../../lib/seo';
+import { site } from '../../site.config';
 
 export async function getStaticPaths() {
   const entries = await getJournal();
@@ -26,14 +27,14 @@ const photos = entry.cover ? entry.photos : entry.photos.slice(1);
 ---
 <BaseLayout
   title={entry.title}
-  description={entry.summary || `${entry.title}, from the kitchen journal.`}
+  description={entry.summary || `${entry.title}, from ${site.journal.name}.`}
   image={cover ? shareImage(cover) : undefined}
   type="article"
   jsonLd={journalJsonLd(entry)}
 >
   <article class="journal">
     <header class="wrap wrap--narrow journal__head">
-      <p class="crumbs"><a href="/journal/">Kitchen journal</a></p>
+      <p class="crumbs"><a href="/journal/">{site.journal.name}</a></p>
       <time datetime={entry.date.slice(0, 10)} class="journal__date">{pretty}</time>
       <h1>{entry.title}</h1>
       {entry.summary && <p class="lede">{entry.summary}</p>}

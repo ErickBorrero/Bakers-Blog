@@ -5,7 +5,7 @@ import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const links = [
   { href: '/recipes/', label: 'Recipes' },
-  { href: '/journal/', label: 'Journal' },
+  { href: '/journal/', label: site.journal.name },
   { href: '/about/', label: 'About' },
 ];
 ---

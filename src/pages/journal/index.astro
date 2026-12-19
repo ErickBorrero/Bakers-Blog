@@ -6,10 +6,11 @@ import { site } from '../../site.config';
 
 const entries = await getJournal();
 ---
-<BaseLayout title="Kitchen journal" description={`Little notes from ${site.author}'s kitchen: what she baked today and how it went.`}>
+<BaseLayout title={site.journal.name} description={`Little notes from ${site.author}'s kitchen: what she made today and how it went.`}>
   <div class="wrap page-head">
-    <h1>Kitchen journal</h1>
-    <p class="lede">What came out of the oven today, and how it went.</p>
+    <h1>{site.journal.name}</h1>
+    <p class="lede">{site.journal.blurb}</p>
+    <p class="page-verse">“{site.journal.verse.text}” <span>{site.journal.verse.reference}</span></p>
   </div>
   <div class="wrap">
     {entries.length ? (

@@ -7,26 +7,67 @@
  */
 export const site = {
   /** Full name, shown in the header, page titles and search results. */
-  name: "Nuraika's Daily Bread",
+  name: "Nury's Kitchen",
 
   /** Short name, used where space is tight (phone home screen icon). */
-  shortName: 'Daily Bread',
+  shortName: "Nury's Kitchen",
 
   /** One line under the name on the home page. */
-  tagline: 'Recipes and kitchen notes from my table to yours',
+  tagline: 'Home baking and everyday cooking, from my table to yours',
 
   /** Used by Google and when links are shared, if a page has no description of its own. */
   description:
-    "Nuraika's home-baked breads, sweets and everyday recipes, plus little notes from her kitchen.",
+    "Nury's home baking and everyday cooking: breads, sweets, dinners and Puerto Rican favorites, plus little notes from her kitchen.",
 
   /** The baker. Used as the recipe author for Google and Pinterest. */
   author: 'Nuraika',
 
   /** Scripture shown on the home page and in the footer. */
   verse: {
-    text: 'Give us this day our daily bread.',
-    reference: 'Matthew 6:11',
+    text: 'O taste and see that the LORD is good.',
+    reference: 'Psalm 34:8',
   },
+
+  /** The kitchen journal: its name, and the verse shown with it. */
+  journal: {
+    name: 'Daily Bread',
+    blurb: 'Little notes from my kitchen: what I made today and how it went.',
+    verse: {
+      text: 'Give us this day our daily bread.',
+      reference: 'Matthew 6:11',
+    },
+  },
+
+  /** The "real photos" promise, shown on the home page and in the footer. */
+  photoPromise: {
+    title: 'Real food, real photos',
+    text: 'Every photo on this site is one I took in my own kitchen, of food I actually made. No AI-generated or AI-altered images, ever.',
+    short: 'Every photo is real: taken in my kitchen, never made or altered by AI.',
+  },
+
+  /**
+   * "Browse by" shortcuts on the home page. Each one links to the recipe page
+   * filtered by that tag (the tag must match the Contentful tag exactly).
+   * Shortcuts whose tag has no published recipes are hidden automatically.
+   */
+  browse: [
+    { tag: 'Bread', label: 'Breads' },
+    { tag: 'Dessert', label: 'Sweets' },
+    { tag: 'Breakfast', label: 'Breakfast' },
+    { tag: 'Dinner', label: 'Dinners' },
+    { tag: 'Side Dish', label: 'Sides' },
+    { tag: 'Drinks', label: 'Drinks' },
+    { tag: 'Pantry', label: 'Pantry staples' },
+    { tag: 'Puerto Rican', label: 'Puerto Rican' },
+  ],
+
+  /** A home-page row of recipes with this tag. Set to null to hide it. */
+  heritage: {
+    tag: 'Puerto Rican',
+    title: 'A taste of Puerto Rico',
+    blurb: 'The flavors I grew up with, made in my kitchen today.',
+    signoff: '¡Buen provecho!',
+  } as { tag: string; title: string; blurb: string; signoff: string } | null,
 
   /**
    * The live web address. Netlify fills this in automatically (the URL
@@ -34,7 +75,7 @@ export const site = {
    */
   url:
     (typeof process !== 'undefined' && (process.env.SITE_URL || process.env.URL)) ||
-    'https://nuraikas-daily-bread.netlify.app',
+    'https://nurys-kitchen.netlify.app',
 
   locale: 'en_US',
 

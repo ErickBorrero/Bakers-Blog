@@ -1,4 +1,4 @@
-# Nuraika's Daily Bread
+# Nury's Kitchen
 
 A recipe box and kitchen journal for Nuraika. It's built with [Astro](https://astro.build) and uses React for the interactive bits. Content comes from [Contentful](https://www.contentful.com), and the site is hosted free on [Netlify](https://www.netlify.com).
 
@@ -65,7 +65,7 @@ The site works both before and after the migration, so the order isn't fragile.
 
 1. Go to [app.netlify.com](https://app.netlify.com), choose **Add new site → Import from Git**, and pick this GitHub repo. The build settings come from `netlify.toml`.
 2. Under **Site configuration → Environment variables**, add `CONTENTFUL_SPACE_ID`, `CONTENTFUL_DELIVERY_TOKEN` and `CONTENTFUL_PREVIEW_TOKEN`.
-3. Deploy. You'll get an address like `something.netlify.app`. Rename it under **Site configuration → Change site name** (e.g. `nuraikas-daily-bread`).
+3. Deploy. You'll get an address like `something.netlify.app`. Rename it under **Site configuration → Change site name** (e.g. `nurys-kitchen`).
 4. When you get your own domain, add it in Netlify under **Domain management**, and set an environment variable `SITE_URL=https://yourdomain.com`.
 
 ### Auto-rebuild on publish
