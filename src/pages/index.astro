@@ -19,7 +19,7 @@ const browse = site.browse
   .filter((b) => b.count > 0);
 
 const heritage = site.heritage;
-const heritageRecipes = heritage ? recipes.filter((r) => r.tags.includes(heritage.tag)).slice(0, 3) : [];
+const heritageRecipes = heritage ? recipes.filter((r) => r.tags.includes(heritage.tag)).slice(0, 6) : [];
 ---
 <BaseLayout jsonLd={websiteJsonLd()} image={heroRecipe?.image ? shareImage(heroRecipe.image) : undefined}>
   <section class="hero">
