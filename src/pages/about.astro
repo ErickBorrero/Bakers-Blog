@@ -7,8 +7,9 @@ import { richTextToHtml, hasText } from '../lib/richtext';
 
 const author = await getAuthor();
 const name = author?.name || site.author;
+const nickname = site.nickname || name;
 ---
-<BaseLayout title={`About ${name}`} description={`Meet ${name}, the baker behind ${site.name}.`}>
+<BaseLayout title={`About ${nickname}`} description={`Meet ${nickname}, the home cook and baker behind ${site.name}: box mixes and from-scratch baking, Puerto Rican roots, faith, and food made for sharing.`}>
   <div class="wrap wrap--narrow about">
     {author?.avatar && (
       <img
@@ -19,7 +20,7 @@ const name = author?.name || site.author;
         height="240"
       />
     )}
-    <h1>Hi, I’m {name}</h1>
+    <h1>Hi, I’m {nickname}!</h1>
     {author && hasText(author.bio)
       ? <div class="prose" set:html={richTextToHtml(author.bio)} />
       : <p class="lede">Welcome to my kitchen. This is where I keep the recipes I love and share what I’ve been baking.</p>}

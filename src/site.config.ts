@@ -22,6 +22,9 @@ export const site = {
   /** The baker. Used as the recipe author for Google and Pinterest. */
   author: 'Nuraika',
 
+  /** What she goes by. Used in the About page greeting ("Hi, I'm Nury!"). */
+  nickname: 'Nury',
+
   /** Scripture shown on the home page and in the footer. */
   verse: {
     text: 'O taste and see that the LORD is good.',
