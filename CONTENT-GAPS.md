@@ -86,7 +86,46 @@ Calories are optional but help.
 
 ## Site setup (one-time)
 
-- [ ] Add the site in [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
-- [ ] Optional: get a custom domain and set `SITE_URL` in Netlify (see README).
-- [ ] In Pinterest (account **nxjune**): switch to a free business account, then claim the website so pins from the site show her profile.
-- [ ] Run one recipe page through the [Rich Results Test](https://search.google.com/test/rich-results) once it's live.
+- [x] Custom domain: **nuryscorner.com** (bought 2026-12-18, set as the site address).
+- [x] Added the site in [Google Search Console](https://search.google.com/search-console) (Domain property) and submitted `https://nuryscorner.com/sitemap.xml`.
+- [ ] In Pinterest (account **nxjune**): switch to a free business account, then claim the website so pins from the site show her profile. Send the HTML tag so it can be added to the site.
+- [ ] Run one recipe page through the [Rich Results Test](https://search.google.com/test/rich-results).
+
+## Request indexing in Google (one boost per recipe)
+
+The sitemap tells Google about every page eventually. Requesting indexing asks Google to look at a page **now**.
+
+How: in Search Console, paste the address into **URL inspection** (search bar at the top), wait for the check, then click **Request indexing**. Google allows only about 10 a day, so do a batch each day and tick them off here.
+
+**Every time a new recipe is published, add its address to this list.** New recipes benefit the most.
+
+### Batch 1: her own and Puerto Rican recipes first (fewest big sites competing)
+- [ ] https://nuryscorner.com/recipes/pastelillos-de-guayaba/
+- [ ] https://nuryscorner.com/recipes/sofrito/
+- [ ] https://nuryscorner.com/recipes/homemade-yellow-rice/
+- [ ] https://nuryscorner.com/recipes/homemade-fresh-parcha-juice/
+- [ ] https://nuryscorner.com/recipes/flan-de-queso/
+- [ ] https://nuryscorner.com/recipes/homemade-seasoned-canned-beans/
+- [ ] https://nuryscorner.com/recipes/homemade-white-rice/
+- [ ] https://nuryscorner.com/recipes/tres-leches-cake/
+- [ ] https://nuryscorner.com/recipes/homemade-lemon-infused-honey/
+- [ ] https://nuryscorner.com/recipes/homemade-fried-chicken-strips-nuggets/
+
+### Batch 2
+- [ ] https://nuryscorner.com/recipes/artichoke-dip/
+- [ ] https://nuryscorner.com/recipes/canned-biscuit-cream-cheese-donuts/
+- [ ] https://nuryscorner.com/recipes/brioche-bread/
+- [ ] https://nuryscorner.com/recipes/homemade-vanilla-extract/
+- [ ] https://nuryscorner.com/recipes/homemade-chicken-and-dumplings/
+- [ ] https://nuryscorner.com/recipes/homemade-strawberry-syrup-for-drinks/
+- [ ] https://nuryscorner.com/recipes/tall-and-creamy-cheesecake/
+- [ ] https://nuryscorner.com/recipes/best-farmers-market-banana-bread/
+- [ ] https://nuryscorner.com/recipes/apple-pecan-pie-cheesecake/
+- [ ] https://nuryscorner.com/recipes/homemade-french-bread/
+
+### Batch 3
+- [ ] https://nuryscorner.com/recipes/original-toll-house-cookies/
+- [ ] https://nuryscorner.com/recipes/boston-market-sweet-potato-casserole/
+- [ ] https://nuryscorner.com/recipes/cinnamon-rolls/
+- [ ] https://nuryscorner.com/ (home page)
+- [ ] https://nuryscorner.com/recipes/ (all recipes)
