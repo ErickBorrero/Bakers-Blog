@@ -7,10 +7,10 @@
  */
 export const site = {
   /** Full name, shown in the header, page titles and search results. */
-  name: "Nury's Kitchen",
+  name: "Nury's Corner",
 
   /** Short name, used where space is tight (phone home screen icon). */
-  shortName: "Nury's Kitchen",
+  shortName: "Nury's Corner",
 
   /** One line under the name on the home page. */
   tagline: 'Home baking and everyday cooking, from my table to yours',
