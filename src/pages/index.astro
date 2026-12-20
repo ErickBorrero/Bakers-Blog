@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RecipeCard from '../components/react/RecipeCard';
 import JournalCard from '../components/JournalCard.astro';
+import VerseOfTheDay from '../components/VerseOfTheDay.astro';
 import { site } from '../site.config';
 import { getRecipes, getJournal, getTags } from '../lib/contentful';
 import { imgUrl, srcSet, shareImage } from '../lib/images';
@@ -27,10 +28,7 @@ const heritageRecipes = heritage ? recipes.filter((r) => r.tags.includes(heritag
       <div class="hero__words">
         <h1 class="hero__title">{site.name}</h1>
         <p class="hero__tagline">{site.tagline}</p>
-        <p class="hero__verse">
-          “{site.verse.text}”
-          <span>{site.verse.reference}</span>
-        </p>
+        <VerseOfTheDay variant="hero" />
         <div class="hero__actions">
           <a class="btn btn--primary" href="/recipes/">Browse recipes</a>
           <a class="btn" href="/journal/">Read {site.journal.name}</a>

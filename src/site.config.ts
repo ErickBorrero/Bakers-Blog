@@ -25,7 +25,10 @@ export const site = {
   /** What she goes by. Used in the About page greeting ("Hi, I'm Nury!"). */
   nickname: 'Nury',
 
-  /** Scripture shown on the home page and in the footer. */
+  /**
+   * The About page verse. Also the fallback for the home page and footer,
+   * which show a "verse of the day" from the Verse entries in Contentful.
+   */
   verse: {
     text: 'O taste and see that the LORD is good.',
     reference: 'Psalm 34:8',

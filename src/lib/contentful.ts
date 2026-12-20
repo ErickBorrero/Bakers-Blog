@@ -24,6 +24,12 @@ export interface Author {
   avatar: Img | null;
 }
 
+export interface Verse {
+  text: string;
+  reference: string;
+  translation?: string;
+}
+
 export interface RecipeSummary {
   id: string;
   slug: string;
@@ -189,6 +195,7 @@ function toJournal(entry: any): JournalEntry {
 let recipesP: Promise<Recipe[]> | undefined;
 let journalP: Promise<JournalEntry[]> | undefined;
 let authorP: Promise<Author | null> | undefined;
+let versesP: Promise<Verse[]> | undefined;
 
 /** All recipes, newest first. */
 export function getRecipes(): Promise<Recipe[]> {
@@ -213,6 +220,26 @@ export function getJournal(): Promise<JournalEntry[]> {
 export function getAuthor(): Promise<Author | null> {
   authorP ??= getAll('author').then((items) => toAuthor(items[0]));
   return authorP;
+}
+
+/**
+ * Verses for the "verse of the day" (home page and footer), oldest first so
+ * the daily order stays steady. Skips any with "Show on site" turned off.
+ * If the Verse type is missing or empty, the site falls back to site.verse.
+ */
+export function getVerses(): Promise<Verse[]> {
+  versesP ??= getAll('verse', { order: ['sys.createdAt'] })
+    .then((items) =>
+      items
+        .filter((e) => e.fields?.text && e.fields?.reference && e.fields.show !== false)
+        .map((e) => ({
+          text: String(e.fields.text).trim(),
+          reference: String(e.fields.reference).trim(),
+          translation: e.fields.translation ? String(e.fields.translation).trim() : undefined,
+        })),
+    )
+    .catch(() => []);
+  return versesP;
 }
 
 /** All unique recipe tags, sorted, with how many recipes use each. */

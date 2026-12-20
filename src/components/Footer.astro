@@ -1,13 +1,11 @@
 ---
 import { site } from '../site.config';
+import VerseOfTheDay from './VerseOfTheDay.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
-    <p class="verse">
-      <span class="verse__text">“{site.verse.text}”</span>
-      <span class="verse__ref">{site.verse.reference}</span>
-    </p>
+    <VerseOfTheDay variant="footer" />
     <nav aria-label="Footer">
       <ul class="footer-links">
         <li><a href="/recipes/">Recipes</a></li>

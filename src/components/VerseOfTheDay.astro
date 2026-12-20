@@ -1,0 +1,50 @@
+---
+/**
+ * Verse of the day. Every verse from Contentful is included in the page, and a
+ * tiny script picks one by today's date (the visitor's own day), so it changes
+ * at midnight without a rebuild and the home page and footer always match.
+ * The verse for the build day is shown first, so it works even without JavaScript.
+ */
+import { getVerses, type Verse } from '../lib/contentful';
+import { site } from '../site.config';
+
+interface Props {
+  /** "hero" = home page under the welcome, "footer" = site footer. */
+  variant: 'hero' | 'footer';
+}
+const { variant } = Astro.props;
+
+const fromCms = await getVerses();
+const verses: Verse[] = fromCms.length ? fromCms : [{ text: site.verse.text, reference: site.verse.reference }];
+
+// Same math as the script below: whole days since 1 Jan 1970, in the given day.
+const dayNumber = (d: Date) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+const today = verses[dayNumber(new Date()) % verses.length];
+const ref = (v: Verse) => (v.translation ? `${v.reference} (${v.translation})` : v.reference);
+const data = JSON.stringify(verses.map((v) => [v.text, ref(v)]));
+---
+{variant === 'hero' ? (
+  <p class="hero__verse" data-votd={data}>
+    “<span data-votd-text>{today.text}</span>”
+    <span class="hero__verse-ref" data-votd-ref>{ref(today)}</span>
+  </p>
+) : (
+  <p class="verse" data-votd={data}>
+    <span class="verse__text">“<span data-votd-text>{today.text}</span>”</span>
+    <span class="verse__ref" data-votd-ref>{ref(today)}</span>
+  </p>
+)}
+{verses.length > 1 && (
+  <script is:inline>
+    (function () {
+      var el = document.currentScript && document.currentScript.previousElementSibling;
+      if (!el || !el.dataset.votd) return;
+      var list = JSON.parse(el.dataset.votd);
+      var d = new Date();
+      var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+      var v = list[day % list.length];
+      el.querySelector('[data-votd-text]').textContent = v[0];
+      el.querySelector('[data-votd-ref]').textContent = v[1];
+    })();
+  </script>
+)}
