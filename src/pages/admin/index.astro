@@ -1,0 +1,15 @@
+---
+// Where Erick and Nuraika sign in to delete comments. Not linked from the site.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CommentsAdmin from '../../components/react/CommentsAdmin';
+import { getJournal } from '../../lib/contentful';
+import { site } from '../../site.config';
+
+const entries = Object.fromEntries((await getJournal()).map((e) => [e.id, { title: e.title, slug: e.slug }]));
+---
+<BaseLayout title="Manage comments" noindex>
+  <div class="wrap wrap--narrow page-head">
+    <h1>Manage comments</h1>
+    {site.features.comments ? <CommentsAdmin client:load entries={entries} /> : <p>Comments are turned off.</p>}
+  </div>
+</BaseLayout>

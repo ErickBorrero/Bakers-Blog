@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RecipeCard from '../../components/react/RecipeCard';
+import Comments from '../../components/react/Comments';
 import PinButton from '../../components/PinButton.astro';
 import { getJournal, type JournalEntry } from '../../lib/contentful';
 import { imgUrl, srcSet, pinImage, shareImage } from '../../lib/images';
@@ -84,6 +85,12 @@ const photos = entry.cover ? entry.photos : entry.photos.slice(1);
         <h2 id="made-h">{entry.recipes.length === 1 ? 'The recipe' : 'The recipes'}</h2>
         <div class="recipe-grid">{entry.recipes.map((r) => <RecipeCard recipe={r} />)}</div>
       </section>
+    )}
+
+    {site.features.comments && (
+      <div class="wrap wrap--narrow no-print">
+        <Comments client:idle entry={entry.id} />
+      </div>
     )}
 
     <nav class="wrap wrap--narrow pager" aria-label="More journal entries">
