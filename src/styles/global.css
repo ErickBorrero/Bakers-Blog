@@ -221,6 +221,12 @@ a:hover { text-decoration-thickness: 2px; }
 .search-field { display: flex; align-items: center; gap: 0.6rem; padding: 0 1rem; background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; color: var(--muted); max-width: 34rem; }
 .search-field:focus-within { border-color: var(--rose); }
 .search-field input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; font: inherit; color: var(--ink); outline: none; }
+.label-filter__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.label-filter__toggle svg { transition: transform 0.15s; }
+.label-filter__toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.label-filter__active { min-height: 44px; background: var(--sage-soft); border-color: var(--sage); }
+.label-filter__panel { margin-top: 0.75rem; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.label-filter__count { font-weight: 400; color: var(--muted); }
 .recipe-search__count { font-size: var(--step--1); color: var(--muted); margin-bottom: 1.5rem; }
 
 /* ---------- Recipe page ---------- */
