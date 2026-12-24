@@ -84,6 +84,14 @@ From then on, publishing in Contentful updates the site in about a minute.
 - Missing recipe details and things to confirm are tracked in [CONTENT-GAPS.md](CONTENT-GAPS.md); recipes whose wording needs to be put in Nuraika's own words are in [RECIPE-VOICE-REVIEW.md](RECIPE-VOICE-REVIEW.md).
 - Tall (portrait) main photos work best on Pinterest. Share images are cropped to 2:3 automatically.
 
+## Google Analytics (optional, removable)
+
+Visits are counted in [Google Analytics](https://analytics.google.com), using the ID in `src/site.config.ts` (`googleAnalyticsId`). Only the live address counts, so copies running on your computer don't.
+
+- **Leave out your own visits:** open `/admin/` once in each browser you use. You don't need to sign in. Visits from that browser aren't counted after that, unless its site data is cleared.
+- **Turn off:** set `googleAnalyticsId: ''`.
+- **Remove entirely:** also delete `src/components/Analytics.astro` and its two lines in `src/layouts/BaseLayout.astro`.
+
 ## Star ratings (optional, removable)
 
 Ratings are stored in Netlify Blobs, which is free with nothing to set up. They only work on Netlify; locally, the stars just don't appear.

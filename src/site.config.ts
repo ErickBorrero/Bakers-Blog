@@ -85,6 +85,9 @@ export const site = {
 
   locale: 'en_US',
 
+  /** Google Analytics tag ID (starts with "G-"). Set to '' to turn Analytics off. */
+  googleAnalyticsId: 'G-9P4KY957NC',
+
   /** Optional: her Pinterest username, e.g. 'nuraikabakes'. Adds a "Follow on Pinterest" link. */
   pinterestUsername: 'nxjune',
 

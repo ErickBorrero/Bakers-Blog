@@ -1,0 +1,34 @@
+---
+/**
+ * Google Analytics, using the snippet Google gives for this site's tag.
+ * The ID is in site.config.ts (googleAnalyticsId).
+ *
+ * It only counts visits to the live address, so local copies and previews
+ * aren't included. Opening /admin/ marks that browser as ours, and its visits
+ * are left out from then on.
+ */
+import { site } from '../site.config';
+
+const id = site.googleAnalyticsId;
+const liveHost = new URL(site.url).hostname;
+---
+{id && (
+  <script is:inline define:vars={{ id, liveHost }}>
+    (function () {
+      var ours = false;
+      try {
+        if (location.pathname.indexOf('/admin') === 0) localStorage.setItem('skip-analytics', '1');
+        ours = localStorage.getItem('skip-analytics') === '1';
+      } catch (e) { /* storage is blocked: count the visit */ }
+      if (ours || location.pathname.indexOf('/admin') === 0 || location.hostname !== liveHost) return;
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+      document.head.appendChild(tag);
+    })();
+  </script>
+)}
