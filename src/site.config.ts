@@ -95,6 +95,8 @@ export const site = {
   features: {
     /** Star ratings on recipes (needs Netlify hosting, see README). */
     ratings: true,
+    /** Comments on journal entries (needs Netlify and an admin password, see README). */
+    comments: true,
     /** "Save to Pinterest" button on recipe and journal pages. */
     pinterestButton: true,
   },

@@ -304,6 +304,28 @@ a:hover { text-decoration-thickness: 2px; }
 .pager span { font: 400 var(--step--1) var(--body); color: var(--muted); }
 .pager__next { text-align: right; }
 
+/* ---------- Comments ---------- */
+.comments { margin-top: 3rem; }
+.comment-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1rem; }
+.comment { padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
+.comment p { margin: 0; }
+.comment__head { font-size: var(--step--1); color: var(--muted); }
+.comment__name { margin-right: 0.4rem; font: 700 var(--step-0)/1.3 var(--hand); color: var(--ink); }
+.comment__on { font-size: var(--step--1); color: var(--muted); }
+.comment .comment__text { margin-top: 0.35rem; white-space: pre-line; }
+.comment__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: var(--step--1); color: var(--muted); }
+.comment__tools .link-btn { min-height: 44px; }
+.comment-form { display: grid; gap: 1rem; justify-items: start; max-width: 34rem; }
+.comment-form label { display: grid; gap: 0.3rem; width: 100%; font-weight: 600; }
+.comment-form input, .comment-form textarea {
+  width: 100%; min-height: 48px; padding: 0.6rem 0.9rem; border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--card); color: var(--ink); font: inherit; font-weight: 400;
+}
+.comment-form textarea { resize: vertical; }
+.comment-form .comment-form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.comment-form__status { margin: 0; color: var(--muted); }
+.comment-form__status:empty { display: none; }
+
 /* ---------- Long text ---------- */
 .prose { max-width: 40rem; }
 .prose h2, .prose h3 { margin-top: 1.5em; }

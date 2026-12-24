@@ -27,6 +27,7 @@ src/
     recipe-utils.ts       Times, ingredient scaling, slugs (tested in /tests)
     seo.ts                Google/Pinterest recipe data
 netlify/functions/ratings.mjs   Star ratings API (optional feature)
+netlify/functions/comments*.mjs Journal comments API (optional feature)
 contentful/migrations/          One-time content model updates
 ```
 
@@ -89,6 +90,19 @@ Ratings are stored in Netlify Blobs, which is free with nothing to set up. They 
 
 - **Turn off:** set `features.ratings: false` in `src/site.config.ts`.
 - **Remove entirely:** also delete `netlify/functions/ratings.mjs`, `src/components/react/StarRating.tsx`, and `@netlify/blobs` from `package.json`. Nothing else references them.
+
+## Journal comments (optional, removable)
+
+Anyone can comment on a journal entry with just a name, and comments show right away. They're stored in Netlify Blobs, like ratings: only the name, the comment and the time.
+
+**Set up (once):** in Netlify, go to **Project configuration → Environment variables** and add `COMMENTS_ADMIN_PASSWORD`, at least 12 characters long. Then deploy the site. Until that's set, comments stay hidden, so nobody can post something you can't delete.
+
+**Delete a comment:** go to `/admin/` on the site and sign in with that password. It lists every comment, newest first, with a Delete button. Once you're signed in, the same button shows under comments on the journal pages. Deleting is permanent. A device stays signed in for 90 days.
+
+- **Change the password:** edit the variable and deploy again. That signs every device out.
+- **Spam:** each connection can post 5 comments a minute, and a hidden field catches simple bots. Links in comments aren't clickable.
+- **Turn off:** set `features.comments: false` in `src/site.config.ts`. This hides comments from the pages; remove `COMMENTS_ADMIN_PASSWORD` and deploy to stop the API too.
+- **Remove entirely:** also delete `netlify/functions/comments*.mjs`, `netlify/lib/comments.mjs`, `tests/comments.test.mjs` (and its name in `package.json`), `src/pages/admin/`, the three `Comment*.tsx` files in `src/components/react/`, and the comments block in `src/pages/journal/[slug].astro`.
 
 ## For Nuraika: adding content from your phone
 
