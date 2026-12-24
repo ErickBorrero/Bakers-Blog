@@ -5,7 +5,7 @@ import { getRecipes, getTags, summaryOf } from '../../lib/contentful';
 import { site } from '../../site.config';
 
 const recipes = (await getRecipes()).map(summaryOf);
-const tags = (await getTags()).map((t) => t.tag);
+const tags = await getTags();
 ---
 <BaseLayout title="Recipes" description={`Every recipe from ${site.name}: breads, sweets and everyday bakes.`}>
   <div class="wrap page-head">

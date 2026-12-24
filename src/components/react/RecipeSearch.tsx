@@ -1,21 +1,34 @@
 /**
- * Search box + tag filter on /recipes/. Works entirely in the browser over the
+ * Search box + tag filter on /recipes/. The tags stay tucked behind a "Labels"
+ * button so the recipes come first. Works entirely in the browser over the
  * recipe list built at build time, so it costs nothing to run.
  * Supports links like /recipes/?tag=Bread
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RecipeSummary } from '../../lib/contentful';
 import RecipeCard from './RecipeCard';
 
 const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-export default function RecipeSearch({ recipes, tags }: { recipes: RecipeSummary[]; tags: string[] }) {
+export default function RecipeSearch({ recipes, tags }: { recipes: RecipeSummary[]; tags: Array<{ tag: string; count: number }> }) {
   const [query, setQuery] = useState('');
   const [tag, setTag] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Picking a label closes the list, so put the keyboard focus back on the button.
+  const close = () => {
+    setOpen(false);
+    toggleRef.current?.focus();
+  };
+  const pick = (t: string | null) => {
+    setTag(t);
+    close();
+  };
 
   useEffect(() => {
     const t = new URLSearchParams(location.search).get('tag');
-    if (t && tags.includes(t)) setTag(t);
+    if (t && tags.some((x) => x.tag === t)) setTag(t);
   }, [tags]);
 
   useEffect(() => {
@@ -48,13 +61,28 @@ export default function RecipeSearch({ recipes, tags }: { recipes: RecipeSummary
           />
         </label>
         {tags.length > 0 && (
-          <div className="chips" role="group" aria-label="Filter by tag">
-            <button type="button" className="chip" aria-pressed={tag === null} onClick={() => setTag(null)}>All</button>
-            {tags.map((t) => (
-              <button key={t} type="button" className="chip" aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)}>
-                {t}
+          <div className="label-filter" onKeyDown={(e) => { if (e.key === 'Escape' && open) close(); }}>
+            <div className="label-filter__bar">
+              <button ref={toggleRef} type="button" className="btn label-filter__toggle" aria-expanded={open} aria-controls="recipe-labels" onClick={() => setOpen(!open)}>
+                Labels
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </button>
-            ))}
+              {tag && (
+                <button type="button" className="chip label-filter__active" aria-label={`Clear label: ${tag}`} onClick={() => pick(null)}>
+                  {tag} <span aria-hidden="true">×</span>
+                </button>
+              )}
+            </div>
+            <div id="recipe-labels" className="label-filter__panel" hidden={!open}>
+              <div className="chips" role="group" aria-label="Filter by label">
+                <button type="button" className="chip" aria-pressed={tag === null} onClick={() => pick(null)}>All</button>
+                {tags.map(({ tag: t, count }) => (
+                  <button key={t} type="button" className="chip" aria-pressed={tag === t} onClick={() => pick(tag === t ? null : t)}>
+                    {t} <span className="label-filter__count">{count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </div>
